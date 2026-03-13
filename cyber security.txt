@@ -1,0 +1,68 @@
+Root is like a super user, lets see it as an administrator
+pwd present working directory, which tells you where you are
+ls Lists the files or directory in the present directory where i am working
+directory is a folder
+cd Change directory helps to move from one directory to another
+touch is used to create a new empty file
+cd .. takes us two step backward
+nano is used to edit a file using a text Editor
+mkdir Make directory 
+mv is used to move and rename a file
+nano is a text editor. when you use the nano command, you ctrl x to goback to your page
+cp to copy
+. present directory
+.. to move back
+
+uptime is used to show how long you have been operating
+sudo Super user do is a linux command used to grant permission to carry out activities that needs permission on linux
+
+ping:ping is a networking utility used to test if a specific device (host) is reachable across an IP network and to measure how long it takes for data to travel there and back
+ctrl L clears your terminal
+ctrl A takes back to the beginning of what you are typing
+ctrl D takes you out of the command you are in 
+ctrl E takes you to the end of what you are typing
+History is like the memory bank of our terminal it fetches our past activities in the terminal
+history 10, shows only the ten command that bi run in the terminal
+history grep sudo searches my history for everytime i used sudo
+df-h Displays how much disk space you have left.
+find:Searches for files based on their name, size, or permissions.
+when you use the Less command, you press q to go back
+less: Similar to cat, but better for large files. It opens the file in a scrollable view so you can read one page at a time without cluttering your screen
+ps aux: Provides a "snapshot" of every single process currently running on your system. It is often used with grep to find a specific frozen program.
+man: if you forget how to use a command it shows you all the command
+rm is used to remove file in the terminal
+chmod: Changes the "mode" or permissions of a file (Who can read, write, or execute it).chmod +x script.sh makes a script runnable.
+
+chown: Changes the owner of a file. Usually requires sudo.sudo chown bob:bob file.txt makes the user "bob" the owner.
+
+Hashing is a process that takes any amount of data (like a single letter, a password, or an entire 4GB movie) and turns it into a fixed-length string of letters and numbers. just like a digital signature
+
+DDoS stands for Distributed Denial-of-Service.
+
+SOC:Security Operations Center
+
+
+sudo nano/etc/ssh/sshd_config to configure ssh
+
+port 22...to configure ssh
+
+port 80....
+How to duplicate our configuration
+
+etc/ssh/sshd_config .
+Whenever you want to copy, you have to specify where you want it to go to.
+
+How to Hash a file sudo md5sum then the file(for the md5)
+for sudo ssha256sum then the file
+
+steghide embed -cf cartoon1.jpeg -ef test.txt
+ 
+How to check if the file wasnt tampered with
+
+to extract a file steghide extract -sf cartoon1.jpeg
+
+
+
+NIST stands for the National Institute of Standards and Technology.
+IDS (Intrusion Detection System)
+SIEM (Security Information and Event Management)
