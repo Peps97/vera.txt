@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Quiz - 40 Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .question-container {
+            margin: 30px 0;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .category-badge {
+            background: #764ba2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+
+        .option:hover {
+            background: #e8e9ff;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            color: #c62828;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        .score-container {
+            text-align: center;
+            display: none;
+        }
+
+        .score-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .final-score {
+            font-size: 3em;
+            color: #667eea;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .score-message {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .final-score {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Cybersecurity Quiz</h1>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar">0/40</div>
+        </div>
+
+        <div id="quizContainer" class="question-container">
+            <div class="question-header">
+                <span class="question-number" id="questionNumber">Question 1 of 40</span>
+                <span class="category-badge" id="categoryBadge">Asset Security</span>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="feedback-title" id="feedbackTitle"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+
+            <button class="next-btn" id="nextBtn">Next Question →</button>
+        </div>
+
+        <div id="scoreContainer" class="score-container">
+            <h2>🎉 Quiz Complete!</h2>
+            <div class="final-score" id="finalScore"></div>
+            <div class="score-message" id="scoreMessage"></div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="percentage">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+            </div>
+
+            <button class="restart-btn" onclick="location.reload()">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Asset Security Questions (10 questions)
+            {
+                category: "Asset Security",
+                question: "What is the primary purpose of asset classification in cybersecurity?",
+                options: [
+                    "To organize files alphabetically",
+                    "To determine the value and protection requirements of assets",
+                    "To delete unnecessary files",
+                    "To share data with everyone"
+                ],
+                correct: 1,
+                explanation: "Asset classification helps organizations identify the value of their assets and determine appropriate security controls and protection levels needed for each asset based on its importance to the business."
+            },
+            {
+                category: "Asset Security",
+                question: "Which of the following is considered a physical asset in cybersecurity?",
+                options: [
+                    "Software license",
+                    "Database",
+                    "Server hardware",
+                    "Intellectual property"
+                ],
+                correct: 2,
+                explanation: "Server hardware is a physical asset - something tangible that you can touch. Software licenses, databases, and intellectual property are intangible or digital assets."
+            },
+            {
+                category: "Asset Security",
+                question: "What does asset inventory management help prevent?",
+                options: [
+                    "Employee turnover",
+                    "Shadow IT and unauthorized assets",
+                    "Internet slowdowns",
+                    "Email spam"
+                ],
+                correct: 1,
+                explanation: "Asset inventory management tracks all IT assets in an organization, helping to identify and prevent Shadow IT (unauthorized systems or devices) and ensuring all assets are properly secured and managed."
+            },
+            {
+                category: "Asset Security",
+                question: "What is the best practice for disposing of old hard drives containing sensitive data?",
+                options: [
+                    "Throw them in the trash",
+                    "Physically destroy or use certified data destruction services",
+                    "Donate them to charity",
+                    "Format them once"
+                ],
+                correct: 1,
+                explanation: "Physical destruction or certified data destruction services ensure that sensitive data cannot be recovered from old storage devices. Simple formatting or deletion doesn't permanently remove data and can be recovered with forensic tools."
+            },
+            {
+                category: "Asset Security",
+                question: "Who is ultimately responsible for asset security in an organization?",
+                options: [
+                    "IT department only",
+                    "Security guards",
+                    "Asset owner (business unit/data owner)",
+                    "External auditors"
+                ],
+                correct: 2,
+                explanation: "The asset owner (usually a business unit or data owner) is ultimately responsible for asset security. While IT may implement controls, the business owner determines classification, access requirements, and accepts the risk."
+            },
+            {
+                category: "Asset Security",
+                question: "What is the purpose of asset tagging?",
+                options: [
+                    "To make assets look professional",
+                    "To track, identify, and manage assets throughout their lifecycle",
+                    "To increase asset value",
+                    "To prevent theft only"
+                ],
+                correct: 1,
+                explanation: "Asset tagging helps organizations track and identify assets throughout their entire lifecycle, from acquisition to disposal. This includes location tracking, maintenance scheduling, and ensuring proper security controls."
+            },
+            {
+                category: "Asset Security",
+                question: "What does 'asset lifecycle management' include?",
+                options: [
+                    "Purchase only",
+                    "Acquisition, deployment, maintenance, and disposal",
+                    "Storage only",
+                    "Documentation only"
+                ],
+                correct: 1,
+                explanation: "Asset lifecycle management covers the complete lifespan of an asset: acquisition (purchasing), deployment (putting into use), maintenance (keeping it running), and disposal (secure retirement). Security must be maintained at each stage."
+            },
+            {
+                category: "Asset Security",
+                question: "Why is it important to maintain an asset register?",
+                options: [
+                    "For insurance purposes only",
+                    "To comply with regulations and track all organizational assets",
+                    "To impress auditors",
+                    "It's not important"
+                ],
+                correct: 1,
+                explanation: "An asset register is crucial for regulatory compliance, security management, incident response, and understanding what assets need protection. It helps organizations know what they have, where it is, and how to protect it."
+            },
+            {
+                category: "Asset Security",
+                question: "What is the main security concern with BYOD (Bring Your Own Device) policies?",
+                options: [
+                    "Devices are too expensive",
+                    "Lack of control over security configurations and data leakage",
+                    "Devices are too old",
+                    "Color coordination with office decor"
+                ],
+                correct: 1,
+                explanation: "BYOD introduces security risks because personal devices may not have proper security controls, can mix personal and corporate data, and the organization has limited control over device security, updates, and usage."
+            },
+            {
+                category: "Asset Security",
+                question: "What is media sanitization?",
+                options: [
+                    "Cleaning computer screens",
+                    "The process of removing data from storage media so it cannot be recovered",
+                    "Organizing USB drives",
+                    "Backing up data"
+                ],
+                correct: 1,
+                explanation: "Media sanitization is the process of completely removing sensitive data from storage devices (like hard drives, USB drives, etc.) to prevent data recovery. This can include overwriting, degaussing, or physical destruction."
+            },
+
+            // Legal Framework Questions (10 questions)
+            {
+                category: "Legal Framework",
+                question: "What does GDPR stand for?",
+                options: [
+                    "General Data Protection Regulation",
+                    "Global Digital Privacy Rights",
+                    "Government Data Processing Rules",
+                    "General Digital Protection Rights"
+                ],
+                correct: 0,
+                explanation: "GDPR stands for General Data Protection Regulation. It's a comprehensive EU regulation that governs how organizations collect, process, store, and protect personal data of EU citizens."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is the maximum fine under GDPR for serious violations?",
+                options: [
+                    "$1 million",
+                    "€10 million or 2% of global revenue",
+                    "€20 million or 4% of global annual turnover (whichever is higher)",
+                    "$100,000"
+                ],
+                correct: 2,
+                explanation: "GDPR can impose fines up to €20 million or 4% of annual global turnover (whichever is higher) for the most serious violations. This makes it one of the strictest privacy regulations with significant financial consequences."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is PII (Personally Identifiable Information)?",
+                options: [
+                    "Public Internet Information",
+                    "Information that can identify a specific individual",
+                    "Private Internet Interface",
+                    "Protected Internal Information"
+                ],
+                correct: 1,
+                explanation: "PII (Personally Identifiable Information) is any data that can be used to identify a specific individual, such as name, social security number, email address, phone number, or biometric data. It requires special protection under privacy laws."
+            },
+            {
+                category: "Legal Framework",
+                question: "What does the principle of 'data minimization' mean?",
+                options: [
+                    "Collecting as much data as possible",
+                    "Only collecting data that is necessary for a specific purpose",
+                    "Minimizing data storage costs",
+                    "Deleting all data weekly"
+                ],
+                correct: 1,
+                explanation: "Data minimization is a key privacy principle requiring organizations to collect only the minimum amount of personal data necessary for their specific, stated purpose. This reduces privacy risks and complies with regulations like GDPR."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is the purpose of a Data Protection Impact Assessment (DPIA)?",
+                options: [
+                    "To calculate data storage costs",
+                    "To identify and minimize data protection risks in new projects",
+                    "To measure internet speed",
+                    "To train employees"
+                ],
+                correct: 1,
+                explanation: "A DPIA (Data Protection Impact Assessment) is a process to identify and minimize privacy and data protection risks when implementing new systems or processes that handle personal data. It's required by GDPR for high-risk processing activities."
+            },
+            {
+                category: "Legal Framework",
+                question: "Under most privacy laws, what rights do individuals have regarding their personal data?",
+                options: [
+                    "No rights at all",
+                    "Right to access, correct, delete, and port their data",
+                    "Right to sell their data",
+                    "Right to hack into databases"
+                ],
+                correct: 1,
+                explanation: "Privacy laws like GDPR give individuals several rights: access their data, correct inaccurate data, delete their data (right to be forgotten), port data to another service, and object to certain processing. Organizations must honor these rights."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is a data breach notification requirement?",
+                options: [
+                    "Optional notification to media",
+                    "Legal obligation to notify authorities and affected individuals of a data breach within a specific timeframe",
+                    "Internal memo only",
+                    "Annual report to shareholders"
+                ],
+                correct: 1,
+                explanation: "Data breach notification laws require organizations to notify regulatory authorities and affected individuals when personal data has been compromised, typically within 72 hours. This allows individuals to protect themselves and authorities to investigate."
+            },
+            {
+                category: "Legal Framework",
+                question: "What does 'data sovereignty' refer to?",
+                options: [
+                    "Data is king",
+                    "The concept that data is subject to the laws of the country where it is located",
+                    "Data ownership by individuals",
+                    "Government control of all data"
+                ],
+                correct: 1,
+                explanation: "Data sovereignty means that digital data is subject to the laws and governance of the country where it is physically stored. This affects how companies can store and transfer data across borders."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is the purpose of a privacy policy?",
+                options: [
+                    "To confuse users",
+                    "To legally inform users how their personal data is collected, used, and protected",
+                    "To sell advertising space",
+                    "To increase website traffic"
+                ],
+                correct: 1,
+                explanation: "A privacy policy is a legal document that transparently explains to users what personal data is collected, how it's used, who it's shared with, how it's protected, and what rights users have regarding their data."
+            },
+            {
+                category: "Legal Framework",
+                question: "What is the difference between a Data Controller and a Data Processor under GDPR?",
+                options: [
+                    "No difference, they're the same",
+                    "Controller decides why/how data is processed; Processor processes data on behalf of Controller",
+                    "Processor is always a government agency",
+                    "Controller is a type of hardware"
+                ],
+                correct: 1,
+                explanation: "A Data Controller determines the purposes and means of processing personal data (the 'why' and 'how'), while a Data Processor processes data on behalf of the Controller following their instructions (like cloud service providers)."
+            },
+
+            // Data and Data Classification Questions (10 questions)
+            {
+                category: "Data Classification",
+                question: "What is the main purpose of data classification?",
+                options: [
+                    "To make data colorful",
+                    "To categorize data based on sensitivity and apply appropriate security controls",
+                    "To organize files by date",
+                    "To compress data"
+                ],
+                correct: 1,
+                explanation: "Data classification categorizes data based on its sensitivity, value, and criticality to the organization. This helps determine what security controls are needed and ensures that the most sensitive data gets the highest level of protection."
+            },
+            {
+                category: "Data Classification",
+                question: "Which data classification level typically requires the highest security controls?",
+                options: [
+                    "Public",
+                    "Internal",
+                    "Confidential",
+                    "Top Secret/Highly Confidential"
+                ],
+                correct: 3,
+                explanation: "Top Secret or Highly Confidential data requires the strongest security controls because its unauthorized disclosure could cause severe damage to the organization, such as financial loss, legal liability, or competitive disadvantage."
+            },
+            {
+                category: "Data Classification",
+                question: "What type of data would typically be classified as 'Public'?",
+                options: [
+                    "Employee social security numbers",
+                    "Customer credit card information",
+                    "Press releases and marketing materials",
+                    "Trade secrets"
+                ],
+                correct: 2,
+                explanation: "Public data is information that can be freely shared without risk to the organization, such as press releases, marketing materials, and published annual reports. There's no harm if this data is disclosed."
+            },
+            {
+                category: "Data Classification",
+                question: "What is 'data at rest'?",
+                options: [
+                    "Data that is being transmitted",
+                    "Data stored on devices or storage media not currently being accessed",
+                    "Data being processed by applications",
+                    "Deleted data"
+                ],
+                correct: 1,
+                explanation: "Data at rest refers to data stored on hard drives, databases, USB drives, or other storage media when it's not actively being used or transmitted. It needs encryption to protect against theft or unauthorized access."
+            },
+            {
+                category: "Data Classification",
+                question: "What is 'data in transit'?",
+                options: [
+                    "Data stored in databases",
+                    "Data being moved across networks or between locations",
+                    "Archived data",
+                    "Backup data"
+                ],
+                correct: 1,
+                explanation: "Data in transit is data actively moving across networks, such as emails being sent, files being uploaded, or web traffic. It's vulnerable to interception and should be protected with encryption (like HTTPS/TLS)."
+            },
+            {
+                category: "Data Classification",
+                question: "What is data masking?",
+                options: [
+                    "Hiding computer screens",
+                    "A technique to hide sensitive data by replacing it with fictional but realistic data",
+                    "Deleting data",
+                    "Backing up data"
+                ],
+                correct: 1,
+                explanation: "Data masking obscures sensitive data by replacing it with realistic but fictional data. For example, replacing real credit card numbers with fake ones that look real. This protects privacy while maintaining data usability for testing."
+            },
+            {
+                category: "Data Classification",
+                question: "What is the difference between encryption and hashing?",
+                options: [
+                    "They're exactly the same",
+                    "Encryption can be reversed (decrypted); hashing is a one-way function that cannot be reversed",
+                    "Hashing is faster in all cases",
+                    "Encryption is obsolete"
+                ],
+                correct: 1,
+                explanation: "Encryption transforms data in a reversible way (you can decrypt it with a key), while hashing creates a one-way fingerprint that cannot be reversed. Encryption protects confidentiality; hashing verifies integrity and stores passwords securely."
+            },
+            {
+                category: "Data Classification",
+                question: "What is data retention policy?",
+                options: [
+                    "How to make data last forever",
+                    "Guidelines for how long data should be kept and when it should be deleted",
+                    "How to prevent data loss",
+                    "Data backup schedules"
+                ],
+                correct: 1,
+                explanation: "A data retention policy defines how long different types of data must be kept to meet legal, regulatory, and business requirements, and when data should be securely deleted. This reduces risk and storage costs."
+            },
+            {
+                category: "Data Classification",
+                question: "What is tokenization?",
+                options: [
+                    "Creating cryptocurrency",
+                    "Replacing sensitive data with non-sensitive tokens that can be mapped back to the original data",
+                    "Breaking data into pieces",
+                    "Encrypting data multiple times"
+                ],
+                correct: 1,
+                explanation: "Tokenization replaces sensitive data (like credit card numbers) with random tokens. The original data is stored securely elsewhere, and the token can be mapped back when needed. This protects data while allowing systems to process it."
+            },
+            {
+                category: "Data Classification",
+                question: "Why is proper data labeling important?",
+                options: [
+                    "It makes documents prettier",
+                    "It helps users and systems understand data sensitivity and apply appropriate handling",
+                    "It's required by spell checkers",
+                    "It increases file size"
+                ],
+                correct: 1,
+                explanation: "Data labeling (like marking documents as 'Confidential' or 'Internal Use Only') helps employees understand how sensitive data is and how to handle it properly. It also enables automated security systems to apply correct protections."
+            },
+
+            // Network Security Questions (10 questions)
+            {
+                category: "Network Security",
+                question: "What is the primary function of a firewall?",
+                options: [
+                    "To increase internet speed",
+                    "To monitor and control incoming and outgoing network traffic based on security rules",
+                    "To store data",
+                    "To create backups"
+                ],
+                correct: 1,
+                explanation: "A firewall acts as a barrier between trusted internal networks and untrusted external networks (like the internet). It filters traffic based on security rules, blocking unauthorized access while allowing legitimate communication."
+            },
+            {
+                category: "Network Security",
+                question: "What does VPN stand for and what is its purpose?",
+                options: [
+                    "Very Private Network - for storing secrets",
+                    "Virtual Private Network - creates encrypted connection over public networks",
+                    "Verified Public Network - for authentication",
+                    "Variable Protection Network - adjusts security levels"
+                ],
+                correct: 1,
+                explanation: "VPN (Virtual Private Network) creates an encrypted, secure tunnel over public networks (like the internet), protecting data privacy and allowing remote users to securely access corporate networks as if they were physically connected."
+            },
+            {
+                category: "Network Security",
+                question: "What is an IDS (Intrusion Detection System)?",
+                options: [
+                    "Internet Download System",
+                    "A system that monitors network traffic for suspicious activity and alerts administrators",
+                    "Internal Data Storage",
+                    "Instant Deployment Service"
+                ],
+                correct: 1,
+                explanation: "An IDS monitors network traffic and system activities for malicious behavior or policy violations. When detected, it alerts security teams. Unlike IPS, it only detects and alerts but doesn't automatically block threats."
+            },
+            {
+                category: "Network Security",
+                question: "What is the difference between IDS and IPS?",
+                options: [
+                    "No difference",
+                    "IDS detects and alerts; IPS detects and actively blocks/prevents threats",
+                    "IPS is older technology",
+                    "IDS is for wireless only"
+                ],
+                correct: 1,
+                explanation: "IDS (Intrusion Detection System) passively monitors and alerts on threats, while IPS (Intrusion Prevention System) actively blocks and prevents threats in real-time. IPS can automatically take action without human intervention."
+            },
+            {
+                category: "Network Security",
+                question: "What is network segmentation and why is it important?",
+                options: [
+                    "Dividing network into smaller isolated segments to contain breaches and improve security",
+                    "Cutting network cables",
+                    "Increasing network speed",
+                    "Organizing files on servers"
+                ],
+                correct: 0,
+                explanation: "Network segmentation divides a network into smaller, isolated segments. This limits the spread of attacks (lateral movement), protects sensitive data, and allows different security policies for different network zones."
+            },
+            {
+                category: "Network Security",
+                question: "What is a DMZ (Demilitarized Zone) in network security?",
+                options: [
+                    "A military term not used in IT",
+                    "A physical security zone between trusted internal network and untrusted external network for public-facing services",
+                    "A type of malware",
+                    "A wireless network"
+                ],
+                correct: 1,
+                explanation: "A DMZ is a network segment that sits between the internal trusted network and external untrusted networks (like the internet). It hosts public-facing services (web servers, email) while protecting the internal network."
+            },
+            {
+                category: "Network Security",
+                question: "What is the purpose of port scanning in network security?",
+                options: [
+                    "To scan shipping ports",
+                    "To identify open ports and services on a network for vulnerability assessment",
+                    "To increase bandwidth",
+                    "To clean network cables"
+                ],
+                correct: 1,
+                explanation: "Port scanning identifies which network ports are open on systems and what services are running. Security teams use it for vulnerability assessment, but attackers also use it to find potential entry points. Unnecessary ports should be closed."
+            },
+            {
+                category: "Network Security",
+                question: "What is SSL/TLS and what does it protect?",
+                options: [
+                    "Secure Socket Layer/Transport Layer Security - encrypts data in transit over networks",
+                    "System Security Level - measures system safety",
+                    "Super Link Service - speeds up connections",
+                    "Standard Login System - manages passwords"
+                ],
+                correct: 0,
+                explanation: "SSL/TLS (Secure Sockets Layer/Transport Layer Security) are cryptographic protocols that encrypt data transmitted over networks. They protect data in transit from eavesdropping and tampering, commonly seen as HTTPS in web browsers."
+            },
+            {
+                category: "Network Security",
+                question: "What is a honeypot in cybersecurity?",
+                options: [
+                    "A sweet treat for employees",
+                    "A decoy system designed to attract and detect attackers",
+                    "A storage device",
+                    "A type of antivirus"
+                ],
+                correct: 1,
+                explanation: "A honeypot is an intentionally vulnerable decoy system designed to attract attackers. It helps security teams study attack techniques, detect threats early, and divert attackers away from real systems while gathering intelligence."
+            },
+            {
+                category: "Network Security",
+                question: "What is the principle of 'least privilege' in network access?",
+                options: [
+                    "Everyone gets administrator access",
+                    "Users/systems should only have the minimum access rights needed to perform their functions",
+                    "Limiting internet usage",
+                    "Restricting physical access to buildings"
+                ],
+                correct: 1,
+                explanation: "Least privilege means granting users, systems, and processes only the minimum permissions necessary to perform their job functions. This reduces the potential damage from compromised accounts or insider threats."
+            },
+
+            // System Security Questions (10 questions)
+            {
+                category: "System Security",
+                question: "What is the purpose of patch management?",
+                options: [
+                    "To decorate systems",
+                    "To regularly update and fix software vulnerabilities and bugs",
+                    "To slow down computers",
+                    "To change system colors"
+                ],
+                correct: 1,
+                explanation: "Patch management is the process of regularly updating software to fix security vulnerabilities, bugs, and improve functionality. Unpatched systems are a major security risk as attackers exploit known vulnerabilities."
+            },
+            {
+                category: "System Security",
+                question: "What is multi-factor authentication (MFA)?",
+                options: [
+                    "Using multiple passwords",
+                    "Requiring two or more verification factors to access a system (something you know, have, or are)",
+                    "Having multiple user accounts",
+                    "Logging in multiple times"
+                ],
+                correct: 1,
+                explanation: "MFA requires users to provide two or more authentication factors: something you know (password), something you have (phone, token), or something you are (fingerprint, face). This significantly improves security over passwords alone."
+            },
+            {
+                category: "System Security",
+                question: "What is the purpose of system hardening?",
+                options: [
+                    "Making computers physically stronger",
+                    "Reducing system attack surface by disabling unnecessary services, closing ports, and applying security configurations",
+                    "Installing more RAM",
+                    "Painting systems black"
+                ],
+                correct: 1,
+                explanation: "System hardening involves securing a system by reducing its attack surface: disabling unnecessary services, closing unused ports, removing default accounts, applying security patches, and implementing strong security configurations."
+            },
+            {
+                category: "System Security",
+                question: "What is antivirus/anti-malware software designed to do?",
+                options: [
+                    "Speed up computers",
+                    "Detect, prevent, and remove malicious software",
+                    "Create backups",
+                    "Manage passwords"
+                ],
+                correct: 1,
+                explanation: "Antivirus/anti-malware software detects, blocks, and removes malicious software (viruses, trojans, ransomware, spyware) using signature detection, behavioral analysis, and heuristics. It's a critical defense layer but not foolproof."
+            },
+            {
+                category: "System Security",
+                question: "What is the purpose of logging and monitoring in system security?",
+                options: [
+                    "To slow down systems",
+                    "To record system activities for detecting security incidents, troubleshooting, and compliance",
+                    "To consume disk space",
+                    "To annoy administrators"
+                ],
+                correct: 1,
+                explanation: "Logging records system activities, user actions, and security events. Monitoring analyzes these logs in real-time to detect anomalies, security incidents, and compliance issues. Together they enable incident detection and investigation."
+            },
+            {
+                category: "System Security",
+                question: "What is the principle of 'defense in depth'?",
+                options: [
+                    "Digging deep trenches",
+                    "Using multiple layers of security controls to protect systems",
+                    "Having one very strong security control",
+                    "Hiding systems underground"
+                ],
+                correct: 1,
+                explanation: "Defense in depth uses multiple layers of security controls (firewall, IDS, antivirus, encryption, access controls, etc.) so that if one layer fails, others still provide protection. It's like having multiple locked doors."
+            },
+            {
+                category: "System Security",
+                question: "What is privilege escalation?",
+                options: [
+                    "Getting a promotion at work",
+                    "An attack where users gain higher access rights than authorized",
+                    "Increasing system performance",
+                    "Adding more administrators"
+                ],
+                correct: 1,
+                explanation: "Privilege escalation is when an attacker exploits vulnerabilities to gain higher-level access rights than they should have, such as moving from regular user to administrator. This allows them to access sensitive data or control systems."
+            },
+            {
+                category: "System Security",
+                question: "What is a security baseline?",
+                options: [
+                    "The minimum acceptable security configuration for systems",
+                    "A type of antivirus",
+                    "The oldest security policy",
+                    "A network cable"
+                ],
+                correct: 0,
+                explanation: "A security baseline defines the minimum security configuration standards that all systems must meet. It ensures consistent security across the organization by specifying required settings, patches, software, and configurations."
+            },
+            {
+                category: "System Security",
+                question: "What is the purpose of a system backup?",
+                options: [
+                    "To waste storage space",
+                    "To create copies of data for recovery in case of data loss, corruption, or disaster",
+                    "To slow down systems",
+                    "To duplicate work"
+                ],
+                correct: 1,
+                explanation: "System backups create copies of data and system configurations that can be restored if data is lost, corrupted, deleted, or encrypted by ransomware. The 3-2-1 rule recommends: 3 copies, 2 different media, 1 offsite."
+            },
+            {
+                category: "System Security",
+                question: "What is endpoint security?",
+                options: [
+                    "Security at the end of the day",
+                    "Protecting end-user devices (computers, phones, tablets) from threats",
+                    "Securing network cables",
+                    "Final security check"
+                ],
+                correct: 1,
+                explanation: "Endpoint security protects end-user devices (endpoints) like computers, laptops, smartphones, and tablets from malware, unauthorized access, and data theft. It includes antivirus, encryption, device control, and patch management."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedback = document.getElementById('feedback');
+        const feedbackTitle = document.getElementById('feedbackTitle');
+        const explanation = document.getElementById('explanation');
+        const nextBtn = document.getElementById('nextBtn');
+        const questionNumber = document.getElementById('questionNumber');
+        const categoryBadge = document.getElementById('categoryBadge');
+        const progressBar = document.getElementById('progressBar');
+        const quizContainer = document.getElementById('quizContainer');
+        const scoreContainer = document.getElementById('scoreContainer');
+
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+            
+            questionText.textContent = q.question;
+            questionNumber.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            categoryBadge.textContent = q.category;
+            
+            // Update progress bar
+            const progress = ((currentQuestion) / questions.length) * 100;
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = `${currentQuestion}/${questions.length}`;
+            
+            // Clear previous options and feedback
+            optionsContainer.innerHTML = '';
+            feedback.classList.remove('show', 'correct', 'incorrect');
+            nextBtn.classList.remove('show');
+            
+            // Create options
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectOption(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            // Disable all options
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            // Mark selected option
+            options[selectedIndex].classList.add('selected');
+            
+            // Check if correct
+            if (selectedIndex === q.correct) {
+                score++;
+                options[selectedIndex].classList.remove('selected');
+                options[selectedIndex].classList.add('correct');
+                feedback.classList.add('show', 'correct');
+                feedbackTitle.textContent = '✓ Correct!';
+                explanation.textContent = q.explanation;
+            } else {
+                options[selectedIndex].classList.remove('selected');
+                options[selectedIndex].classList.add('incorrect');
+                options[q.correct].classList.add('correct');
+                feedback.classList.add('show', 'incorrect');
+                feedbackTitle.textContent = '✗ Incorrect';
+                explanation.innerHTML = `<strong>The correct answer is:</strong> ${q.options[q.correct]}<br><br>${q.explanation}`;
+            }
+            
+            // Show next button
+            nextBtn.classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContainer.style.display = 'none';
+            scoreContainer.classList.add('show');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            const finalScoreEl = document.getElementById('finalScore');
+            const scoreMessageEl = document.getElementById('scoreMessage');
+            
+            finalScoreEl.textContent = `${score}/${questions.length}`;
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '🌟 Outstanding! You have excellent knowledge of cybersecurity!';
+            } else if (percentage >= 75) {
+                message = '🎯 Great job! You have strong understanding of cybersecurity concepts!';
+            } else if (percentage >= 60) {
+                message = '👍 Good effort! Keep learning to improve your cybersecurity knowledge!';
+            } else {
+                message = '📚 Keep studying! Review the explanations to strengthen your understanding!';
+            }
+            
+            scoreMessageEl.textContent = message;
+            
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = questions.length - score;
+            document.getElementById('percentage').textContent = percentage + '%';
+            
+            // Update progress bar to 100%
+            progressBar.style.width = '100%';
+            progressBar.textContent = `${questions.length}/${questions.length}`;
+        }
+
+        // Event listeners
+        nextBtn.addEventListener('click', nextQuestion);
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>

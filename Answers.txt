@@ -1,0 +1,52 @@
+## Answer Key
+
+### Part 2 - Sample Answers:
+
+1. **Company annual report** - PUBLIC (already published, intended for public)
+2. **Employee SSNs** - RESTRICTED (PII, regulatory requirements)
+3. **Cafeteria menu** - PUBLIC or INTERNAL (no sensitivity)
+4. **Customer data** - CONFIDENTIAL or RESTRICTED (PII, business sensitive)
+5. **IT procedures** - INTERNAL (useful internally, no major harm if leaked)
+6. **Product launch strategy** - CONFIDENTIAL (competitive advantage)
+7. **Company logo** - PUBLIC (meant for broad distribution)
+8. **Medical records** - RESTRICTED (HIPAA/regulatory requirements)
+9. **Internal newsletter** - INTERNAL (for employees only)
+10. **Proprietary source code** - CONFIDENTIAL or RESTRICTED (trade secret)
+11. **Meeting room schedule** - INTERNAL (operational, low sensitivity)
+12. **Salary information** - RESTRICTED (highly sensitive PII)
+13. **Press releases** - PUBLIC (already distributed)
+14. **Credit card numbers** - RESTRICTED (PCI-DSS compliance required)
+15. **Budget forecasts** - CONFIDENTIAL (business sensitive)
+
+### Part 3 - Sample Answers:
+
+**Scenario 1:**
+- Overall email: CONFIDENTIAL (highest classification of contents)
+
+**Scenario 2:**
+- Overall table: RESTRICTED (contains credit card info and full PII)
+
+**Scenario 3:**
+- Executive team only (contains CONFIDENTIAL pricing strategy)
+
+### Part 5 - Answers:
+
+1. False - Classification is based on content, not just subject
+2. True - Data can be reclassified (e.g., confidential plans become public after launch)
+3. False - Some employee data is public (directory), some restricted (SSN)
+4. False - Public data still needs integrity and availability protection
+5. False - Confidential data requires encryption and secure storage
+
+---
+
+## Key Takeaways
+
+1. **Classify by content, not container** - The highest classification of any component determines the whole
+2. **Consider regulatory requirements** - Some data types have legal classification requirements
+3. **Think about impact** - What would happen if this data was disclosed?
+4. **When in doubt, classify higher** - Better safe than sorry
+5. **Classification can change** - Review periodically as data lifecycle evolves
+
+---
+
+## Next Steps

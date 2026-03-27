@@ -1,0 +1,19 @@
+sudo apt install update
+sudo useradd -m -s/bin/bash alice
+sudo usermod -aG Devs alice
+sudo gpasswd -a alice Devs
+id alice
+cat /etc/group
+chmod 755 script.sh
+sudo apt install openssh-server
+ssh -v
+sudo systemctl status ssh
+IF IT DOSEN'T RUN
+sudo systemctl start ssh
+sudo systemctl enable ssh
+sudo cp /etc/ssh/sshd_config/etc/ssh/sshd_configbackup
+sudo nano /etc/ssh/sshd_config
+TO TEST CONFIGURATION
+sudo sshd_t
+sudo systemctl restart ssh
+sudo systemctl ctl restart sshd

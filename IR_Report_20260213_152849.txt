@@ -1,0 +1,4 @@
+Ransomware Incident Report
+Start Time: 2026-02-13 15:28:49.358427
+Affected systems: 10
+Ransome Note: yes

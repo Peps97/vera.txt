@@ -1,0 +1,442 @@
+# Hands-On Data Classification Exercise
+
+## Overview
+This exercise will help you practice classifying data according to sensitivity levels. You'll work through real-world scenarios and learn to identify different types of data requiring various levels of protection.
+
+---
+
+## Part 1: Classification Exercise
+
+### Instructions:
+Classify each data item below as PUBLIC, INTERNAL, CONFIDENTIAL, or RESTRICTED.
+
+### Dataset to Classify:
+
+1. **Company annual report published on the website**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+2. **Employee Social Security numbers**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+3. **Office cafeteria menu**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+4. **List of customer email addresses and purchase history**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+5. **Internal IT help desk procedures**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+6. **Upcoming product launch strategy (pre-announcement)**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+7. **Company logo and brand guidelines**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+8. **Patient medical records**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+9. **Draft of internal newsletter**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+10. **Source code for proprietary software**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+11. **Meeting room booking schedule**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+12. **Salary information for all employees**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+13. **Press releases already distributed to media**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+14. **Credit card numbers stored in payment system**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+15. **Department budget forecasts**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+---
+
+## Part 2: Scenario-Based Exercise
+
+### Scenario 1: Email Classification
+You receive an email containing:
+- Q3 sales figures (not yet announced)
+- Customer testimonials from public website
+- A new marketing campaign concept (in development)
+
+**Task:** Classify each piece of information and determine the overall email classification.
+
+Your answer:
+- Sales figures: _______________
+- Testimonials: _______________
+- Campaign concept: _______________
+- Overall email: _______________
+- Rule: The email should be classified at the _____ level of its contents.
+
+### Scenario 3: Database Table Classification
+You're reviewing a database table with these columns:
+- Customer Name
+- Email Address
+- Purchase Date
+- Product SKU
+- Credit Card Last 4 Digits
+- Full Billing Address
+
+**Task:** Classify each field and the overall table.
+
+Your answer:
+- Customer Name: _______________
+- Email Address: _______________
+- Purchase Date: _______________
+- Product SKU: _______________
+- Credit Card Last 4 Digits: _______________
+- Full Billing Address: _______________
+- Overall table classification: _______________
+
+### Scenario 4: Document Sharing Decision
+You need to share a document containing:
+- General company history (public knowledge)
+- Competitor analysis (internal research)
+- Specific pricing strategy for next quarter
+
+**Who can you share this with?**
+- [ ] General public
+- [ ] All employees
+- [ ] Sales and marketing teams only
+- [ ] Executive team only
+
+Explain your reasoning: _______________
+
+---
+
+## Part 5: Real-World Application
+
+### Exercise A: Create Classification Rules
+Write classification rules for your organization or a hypothetical company:
+
+1. What types of data would be PUBLIC?
+   _______________
+
+2. What types of data would be INTERNAL?
+   _______________
+
+3. What types of data would be CONFIDENTIAL?
+   _______________
+
+4. What types of data would be RESTRICTED?
+   _______________
+
+## Part 5: Common Mistakes Quiz
+
+### True or False:
+
+1. An email is classified by its subject line only.
+   - [ ] True  [ ] False
+
+2. Data classification can change over time.
+   - [ ] True  [ ] False
+
+3. All employee data should be classified as RESTRICTED.
+   - [ ] True  [ ] False
+
+4. Public data never needs any protection.
+   - [ ] True  [ ] False
+
+5. Confidential data can be stored on personal devices without encryption.
+   - [ ] True  [ ] False
+
+---
+
+# Hands-On Data Classification Exercise
+
+## Overview
+This exercise will help you practice classifying data according to sensitivity levels. You'll work through real-world scenarios and learn to identify different types of data requiring various levels of protection.
+
+---
+
+## Part 1: Understanding Classification Levels
+
+### Common Data Classification Levels:
+
+**PUBLIC**
+- Can be freely shared with anyone
+- No harm if disclosed
+- Examples: Published reports, marketing materials, public website content
+
+**INTERNAL**
+- For internal use only
+- Minor impact if disclosed
+- Examples: Internal memos, general business processes, employee directories
+
+**CONFIDENTIAL**
+- Sensitive business information
+- Significant impact if disclosed
+- Examples: Financial data, contracts, business strategies, customer lists
+
+**RESTRICTED/HIGHLY CONFIDENTIAL**
+- Extremely sensitive
+- Severe impact if disclosed
+- Examples: Trade secrets, personal identifiable information (PII), credit card data, health records
+
+---
+
+## Part 2: Classification Exercise
+
+### Instructions:
+Classify each data item below as PUBLIC, INTERNAL, CONFIDENTIAL, or RESTRICTED.
+
+### Dataset to Classify:
+
+1. **Company annual report published on the website**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+2. **Employee Social Security numbers**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+3. **Office cafeteria menu**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+4. **List of customer email addresses and purchase history**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+5. **Internal IT help desk procedures**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+6. **Upcoming product launch strategy (pre-announcement)**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+7. **Company logo and brand guidelines**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+8. **Patient medical records**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+9. **Draft of internal newsletter**
+   - Your classification: _______________
+   - Reasoning: _______________
+
+10. **Source code for proprietary software**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+11. **Meeting room booking schedule**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+12. **Salary information for all employees**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+13. **Press releases already distributed to media**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+14. **Credit card numbers stored in payment system**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+15. **Department budget forecasts**
+    - Your classification: _______________
+    - Reasoning: _______________
+
+---
+
+## Part 3: Scenario-Based Exercise
+
+### Scenario 1: Email Classification
+You receive an email containing:
+- Q3 sales figures (not yet announced)
+- Customer testimonials from public website
+- A new marketing campaign concept (in development)
+
+**Task:** Classify each piece of information and determine the overall email classification.
+
+Your answer:
+- Sales figures: _______________
+- Testimonials: _______________
+- Campaign concept: _______________
+- Overall email: _______________
+- Rule: The email should be classified at the _____ level of its contents.
+
+### Scenario 2: Database Table Classification
+You're reviewing a database table with these columns:
+- Customer Name
+- Email Address
+- Purchase Date
+- Product SKU
+- Credit Card Last 4 Digits
+- Full Billing Address
+
+**Task:** Classify each field and the overall table.
+
+Your answer:
+- Customer Name: _______________
+- Email Address: _______________
+- Purchase Date: _______________
+- Product SKU: _______________
+- Credit Card Last 4 Digits: _______________
+- Full Billing Address: _______________
+- Overall table classification: _______________
+
+### Scenario 3: Document Sharing Decision
+You need to share a document containing:
+- General company history (public knowledge)
+- Competitor analysis (internal research)
+- Specific pricing strategy for next quarter
+
+**Who can you share this with?**
+- [ ] General public
+- [ ] All employees
+- [ ] Sales and marketing teams only
+- [ ] Executive team only
+
+Explain your reasoning: _______________
+
+---
+
+## Part 4: Real-World Application
+
+### Exercise A: Create Classification Rules
+Write classification rules for your organization or a hypothetical company:
+
+1. What types of data would be PUBLIC?
+   _______________
+
+2. What types of data would be INTERNAL?
+   _______________
+
+3. What types of data would be CONFIDENTIAL?
+   _______________
+
+4. What types of data would be RESTRICTED?
+   _______________
+
+### Exercise B: Handling Requirements
+For each classification level, specify:
+
+**PUBLIC:**
+- Storage requirements: _______________
+- Access controls: _______________
+- Sharing allowed: _______________
+
+**INTERNAL:**
+- Storage requirements: _______________
+- Access controls: _______________
+- Sharing allowed: _______________
+
+**CONFIDENTIAL:**
+- Storage requirements: _______________
+- Access controls: _______________
+- Sharing allowed: _______________
+
+**RESTRICTED:**
+- Storage requirements: _______________
+- Access controls: _______________
+- Sharing allowed: _______________
+
+---
+
+## Part 5: Common Mistakes Quiz
+
+### True or False:
+
+1. An email is classified by its subject line only.
+   - [ ] True  [ ] False
+
+2. Data classification can change over time.
+   - [ ] True  [ ] False
+
+3. All employee data should be classified as RESTRICTED.
+   - [ ] True  [ ] False
+
+4. Public data never needs any protection.
+   - [ ] True  [ ] False
+
+5. Confidential data can be stored on personal devices without encryption.
+   - [ ] True  [ ] False
+
+---
+
+## Answer Key
+
+### Part 2 - Sample Answers:
+
+1. **Company annual report** - PUBLIC (already published, intended for public)
+2. **Employee SSNs** - RESTRICTED (PII, regulatory requirements)
+3. **Cafeteria menu** - PUBLIC or INTERNAL (no sensitivity)
+4. **Customer data** - CONFIDENTIAL or RESTRICTED (PII, business sensitive)
+5. **IT procedures** - INTERNAL (useful internally, no major harm if leaked)
+6. **Product launch strategy** - CONFIDENTIAL (competitive advantage)
+7. **Company logo** - PUBLIC (meant for broad distribution)
+8. **Medical records** - RESTRICTED (HIPAA/regulatory requirements)
+9. **Internal newsletter** - INTERNAL (for employees only)
+10. **Proprietary source code** - CONFIDENTIAL or RESTRICTED (trade secret)
+11. **Meeting room schedule** - INTERNAL (operational, low sensitivity)
+12. **Salary information** - RESTRICTED (highly sensitive PII)
+13. **Press releases** - PUBLIC (already distributed)
+14. **Credit card numbers** - RESTRICTED (PCI-DSS compliance required)
+15. **Budget forecasts** - CONFIDENTIAL (business sensitive)
+
+### Part 3 - Sample Answers:
+
+**Scenario 1:**
+- Overall email: CONFIDENTIAL (highest classification of contents)
+
+**Scenario 2:**
+- Overall table: RESTRICTED (contains credit card info and full PII)
+
+**Scenario 3:**
+- Executive team only (contains CONFIDENTIAL pricing strategy)
+
+### Part 5 - Answers:
+
+1. False - Classification is based on content, not just subject
+2. True - Data can be reclassified (e.g., confidential plans become public after launch)
+3. False - Some employee data is public (directory), some restricted (SSN)
+4. False - Public data still needs integrity and availability protection
+5. False - Confidential data requires encryption and secure storage
+
+---
+
+## Key Takeaways
+
+1. **Classify by content, not container** - The highest classification of any component determines the whole
+2. **Consider regulatory requirements** - Some data types have legal classification requirements
+3. **Think about impact** - What would happen if this data was disclosed?
+4. **When in doubt, classify higher** - Better safe than sorry
+5. **Classification can change** - Review periodically as data lifecycle evolves
+
+---
+
+## Next Steps
+
+- Apply these principles to your actual work documents
+- Create a classification guide for your team
+- Implement labeling in emails and documents
+- Train colleagues on proper data handlingg

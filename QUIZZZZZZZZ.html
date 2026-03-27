@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Security & Data Classification Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #7e22ce 100%);
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            opacity: 0.95;
+            font-size: 16px;
+        }
+
+        .score-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-bottom: 3px solid #dee2e6;
+            gap: 10px;
+        }
+
+        .score-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .score-label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .score-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-top: 5px;
+        }
+
+        .quiz-content {
+            padding: 35px;
+            min-height: 400px;
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(135deg, #7e22ce, #9333ea);
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .question-header {
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            color: #1e3c72;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #2d3748;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .options {
+            margin: 25px 0;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 16px 22px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #1e3c72;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.15);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border-color: #1e3c72;
+            font-weight: 500;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-color: #10b981;
+            font-weight: 500;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border-color: #ef4444;
+            font-weight: 500;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .feedback {
+            margin: 25px 0;
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: none;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.4s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        .feedback strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.4);
+        }
+
+        .btn-next:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #7e22ce, #9333ea);
+            color: white;
+        }
+
+        .btn-restart:hover {
+            background: linear-gradient(135deg, #9333ea, #7e22ce);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(126, 34, 206, 0.4);
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.6s;
+        }
+
+        .results-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .results h2 {
+            font-size: 34px;
+            color: #2d3748;
+            margin-bottom: 25px;
+        }
+
+        .final-score {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1e3c72, #7e22ce);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 25px 0;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .results-message {
+            font-size: 18px;
+            color: #4a5568;
+            margin: 25px 0 35px;
+            line-height: 1.6;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3c72 0%, #7e22ce 100%);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Access Security & Data Classification Quiz</h1>
+            <p>30 Questions on Cybersecurity Fundamentals</p>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Question</div>
+                <div class="score-value"><span id="currentQ">1</span>/30</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Score</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Correct</div>
+                <div class="score-value" id="correct">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Wrong</div>
+                <div class="score-value" id="wrong">0</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 3.33%"></div>
+        </div>
+
+        <div class="quiz-content" id="quizContent"></div>
+
+        <div class="results" id="results">
+            <div class="results-icon" id="resultsIcon">🏆</div>
+            <h2>Quiz Complete!</h2>
+            <div class="final-score" id="finalScore">0%</div>
+            
+            <div class="results-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total Score</div>
+                    <div class="stat-value" id="finalPoints">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Correct</div>
+                    <div class="stat-value" id="finalCorrect">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Wrong</div>
+                    <div class="stat-value" id="finalWrong">0</div>
+                </div>
+            </div>
+
+            <div class="results-message" id="resultsMessage"></div>
+            <button class="btn btn-restart" onclick="restartQuiz()">🔄 Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                category: "Access Security",
+                question: "What does the principle of 'Least Privilege' mean in access control?",
+                options: [
+                    "Users should have the minimum level of access necessary to perform their job functions",
+                    "Only privileged users should have access to systems",
+                    "Users should have access to everything except sensitive data",
+                    "Access should be granted based on seniority in the organization"
+                ],
+                correct: 0,
+                explanation: "The principle of least privilege means granting users only the minimum access rights needed to perform their job duties, reducing the risk of unauthorized access or data breaches."
+            },
+            {
+                category: "Data Classification",
+                question: "Which data classification level typically requires the highest level of security controls?",
+                options: [
+                    "Public",
+                    "Internal",
+                    "Confidential",
+                    "Top Secret/Highly Confidential"
+                ],
+                correct: 3,
+                explanation: "Top Secret or Highly Confidential data requires the strongest security controls as unauthorized disclosure could cause severe damage to the organization."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What does GDPR stand for?",
+                options: [
+                    "General Data Privacy Regulation",
+                    "General Data Protection Regulation",
+                    "Global Data Protection Rights",
+                    "General Digital Privacy Rules"
+                ],
+                correct: 1,
+                explanation: "GDPR stands for General Data Protection Regulation, a comprehensive data protection law in the European Union that came into effect in May 2018."
+            },
+            {
+                category: "Access Security",
+                question: "What is Multi-Factor Authentication (MFA)?",
+                options: [
+                    "Using multiple passwords for one account",
+                    "Authentication requiring two or more verification methods from different categories",
+                    "Having multiple user accounts",
+                    "Using biometric authentication only"
+                ],
+                correct: 1,
+                explanation: "MFA requires users to provide two or more verification factors from different categories (something you know, have, or are) to gain access to a resource."
+            },
+            {
+                category: "Data Classification",
+                question: "What is the primary purpose of data classification?",
+                options: [
+                    "To organize data alphabetically",
+                    "To determine appropriate security controls based on data sensitivity",
+                    "To reduce storage costs",
+                    "To comply with all regulations automatically"
+                ],
+                correct: 1,
+                explanation: "Data classification helps organizations identify data sensitivity levels and apply appropriate security controls, handling procedures, and access restrictions."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "Which US law primarily governs the protection of health information?",
+                options: [
+                    "FERPA",
+                    "HIPAA",
+                    "SOX",
+                    "GLBA"
+                ],
+                correct: 1,
+                explanation: "HIPAA (Health Insurance Portability and Accountability Act) establishes national standards for protecting sensitive patient health information in the United States."
+            },
+            {
+                category: "Access Security",
+                question: "What is Role-Based Access Control (RBAC)?",
+                options: [
+                    "Access control based on user preferences",
+                    "Access control based on job roles and responsibilities",
+                    "Access control based on time of day",
+                    "Access control based on location"
+                ],
+                correct: 1,
+                explanation: "RBAC restricts system access based on a user's role within an organization, with permissions assigned to specific roles rather than individuals."
+            },
+            {
+                category: "Data Classification",
+                question: "Which of the following is typically classified as Personally Identifiable Information (PII)?",
+                options: [
+                    "Company logo",
+                    "Public website content",
+                    "Social Security Number",
+                    "Product catalog"
+                ],
+                correct: 2,
+                explanation: "A Social Security Number is PII as it can be used to identify, contact, or locate a specific individual, either alone or combined with other information."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is the main purpose of the Sarbanes-Oxley Act (SOX)?",
+                options: [
+                    "To protect consumer credit information",
+                    "To protect corporate financial reporting and combat fraud",
+                    "To regulate healthcare data",
+                    "To control export of encryption technology"
+                ],
+                correct: 1,
+                explanation: "SOX was enacted to protect investors by improving the accuracy and reliability of corporate financial disclosures and establishing strict audit requirements."
+            },
+            {
+                category: "Access Security",
+                question: "What is the purpose of access logs and audit trails?",
+                options: [
+                    "To slow down system performance",
+                    "To track and monitor who accessed what resources and when",
+                    "To increase storage costs",
+                    "To make systems more complex"
+                ],
+                correct: 1,
+                explanation: "Access logs and audit trails provide accountability by recording user activities, helping detect security incidents, and supporting forensic investigations."
+            },
+            {
+                category: "Data Classification",
+                question: "What is data at rest?",
+                options: [
+                    "Data that is being transmitted over a network",
+                    "Data stored on physical or digital storage devices",
+                    "Data being processed by a CPU",
+                    "Data that is no longer needed"
+                ],
+                correct: 1,
+                explanation: "Data at rest refers to inactive data stored physically in any digital form (databases, hard drives, cloud storage, etc.) rather than being transmitted or processed."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is a Data Protection Officer (DPO)?",
+                options: [
+                    "A security guard protecting data centers",
+                    "A role required by GDPR to oversee data protection strategy and compliance",
+                    "An IT technician who backs up data",
+                    "A lawyer who handles data breach lawsuits"
+                ],
+                correct: 1,
+                explanation: "A DPO is a leadership role required under GDPR for certain organizations, responsible for overseeing data protection strategies and ensuring compliance with regulations."
+            },
+            {
+                category: "Access Security",
+                question: "What is the purpose of password complexity requirements?",
+                options: [
+                    "To make passwords harder to remember",
+                    "To increase security by making passwords more resistant to attacks",
+                    "To frustrate users",
+                    "To generate more help desk calls"
+                ],
+                correct: 1,
+                explanation: "Password complexity requirements (length, character types, etc.) make passwords more resistant to brute force, dictionary, and other password-cracking attacks."
+            },
+            {
+                category: "Data Classification",
+                question: "What does 'data in transit' refer to?",
+                options: [
+                    "Data being deleted",
+                    "Data moving from one location to another across a network",
+                    "Data waiting to be processed",
+                    "Data in a backup state"
+                ],
+                correct: 1,
+                explanation: "Data in transit refers to data actively moving from one location to another, such as across the internet or through a private network, requiring encryption for protection."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is the 'right to be forgotten' under GDPR?",
+                options: [
+                    "The right to delete your social media posts",
+                    "The right to request deletion of personal data under certain conditions",
+                    "The right to remain anonymous online",
+                    "The right to refuse marketing emails"
+                ],
+                correct: 1,
+                explanation: "The right to erasure (right to be forgotten) allows individuals to request deletion of their personal data when it's no longer necessary or when consent is withdrawn."
+            },
+            {
+                category: "Access Security",
+                question: "What is Single Sign-On (SSO)?",
+                options: [
+                    "Using only one password for all accounts",
+                    "An authentication process allowing users to access multiple applications with one set of credentials",
+                    "A method to reduce the number of user accounts",
+                    "A password manager application"
+                ],
+                correct: 1,
+                explanation: "SSO allows users to log in once with a single set of credentials and gain access to multiple applications or systems without re-authenticating."
+            },
+            {
+                category: "Data Classification",
+                question: "Which encryption method should be used for protecting highly sensitive data at rest?",
+                options: [
+                    "No encryption needed",
+                    "Basic password protection",
+                    "Strong encryption like AES-256",
+                    "Simple XOR cipher"
+                ],
+                correct: 2,
+                explanation: "Highly sensitive data at rest should be protected with strong encryption algorithms like AES-256, which provides robust protection against unauthorized access."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is PCI DSS?",
+                options: [
+                    "Personal Computer Internet Data Security Standard",
+                    "Payment Card Industry Data Security Standard",
+                    "Private Credit Information Data Security System",
+                    "Public Computing Infrastructure Data Security Standard"
+                ],
+                correct: 1,
+                explanation: "PCI DSS is a set of security standards designed to ensure that all companies that accept, process, store or transmit credit card information maintain a secure environment."
+            },
+            {
+                category: "Access Security",
+                question: "What is the difference between authentication and authorization?",
+                options: [
+                    "There is no difference",
+                    "Authentication verifies identity; authorization determines access rights",
+                    "Authorization verifies identity; authentication determines access rights",
+                    "They are both the same as encryption"
+                ],
+                correct: 1,
+                explanation: "Authentication verifies who you are (identity), while authorization determines what you're allowed to do (permissions and access rights) after authentication."
+            },
+            {
+                category: "Data Classification",
+                question: "What is the purpose of data retention policies?",
+                options: [
+                    "To keep all data forever",
+                    "To define how long different types of data should be kept and when to delete it",
+                    "To prevent data backups",
+                    "To increase storage capacity"
+                ],
+                correct: 1,
+                explanation: "Data retention policies specify how long various types of data must be retained to meet legal, regulatory, and business requirements, and when secure disposal should occur."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is a data breach notification requirement?",
+                options: [
+                    "A requirement to notify users about new features",
+                    "Legal obligation to inform affected parties and regulators when personal data is compromised",
+                    "A requirement to back up data daily",
+                    "A requirement to update privacy policies annually"
+                ],
+                correct: 1,
+                explanation: "Data breach notification laws require organizations to inform affected individuals, regulators, and sometimes the public when personal data is compromised, typically within specific timeframes."
+            },
+            {
+                category: "Access Security",
+                question: "What is privilege escalation?",
+                options: [
+                    "Promoting employees to higher positions",
+                    "An attack where users gain unauthorized access to higher-level privileges",
+                    "Increasing password complexity",
+                    "Adding more security layers"
+                ],
+                correct: 1,
+                explanation: "Privilege escalation is a security vulnerability where attackers gain elevated access rights beyond what they're authorized to have, potentially compromising entire systems."
+            },
+            {
+                category: "Data Classification",
+                question: "What is sensitive data masking?",
+                options: [
+                    "Deleting all sensitive data",
+                    "A technique to hide sensitive data by replacing it with fictitious but realistic data",
+                    "Encrypting data with passwords",
+                    "Backing up sensitive data"
+                ],
+                correct: 1,
+                explanation: "Data masking obscures sensitive data by replacing real values with fictional but realistic substitutes, allowing safe use in non-production environments."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is the purpose of FERPA?",
+                options: [
+                    "To protect financial records",
+                    "To protect student education records",
+                    "To protect healthcare information",
+                    "To protect credit card data"
+                ],
+                correct: 1,
+                explanation: "FERPA (Family Educational Rights and Privacy Act) protects the privacy of student education records and gives parents rights regarding their children's education records."
+            },
+            {
+                category: "Access Security",
+                question: "What is a security token in authentication?",
+                options: [
+                    "A physical or digital device that generates time-based codes for authentication",
+                    "A password written on paper",
+                    "A type of firewall",
+                    "An antivirus program"
+                ],
+                correct: 0,
+                explanation: "A security token is a device (hardware or software) that generates one-time passwords or codes used as a factor in multi-factor authentication."
+            },
+            {
+                category: "Data Classification",
+                question: "What does DLP stand for in data security?",
+                options: [
+                    "Data Loss Protection",
+                    "Data Leak Prevention",
+                    "Data Loss Prevention",
+                    "Digital Loss Protocol"
+                ],
+                correct: 2,
+                explanation: "DLP (Data Loss Prevention) refers to strategies and tools designed to ensure sensitive data is not lost, misused, or accessed by unauthorized users."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is the California Consumer Privacy Act (CCPA)?",
+                options: [
+                    "A law protecting only government data",
+                    "A state privacy law giving California residents rights over their personal information",
+                    "A federal law applying to all states",
+                    "A law only for healthcare organizations"
+                ],
+                correct: 1,
+                explanation: "CCPA is a state statute giving California residents rights over their personal information, including the right to know, delete, and opt out of the sale of their data."
+            },
+            {
+                category: "Access Security",
+                question: "What is account lockout policy?",
+                options: [
+                    "A policy to lock user accounts permanently",
+                    "A security mechanism that locks an account after a specified number of failed login attempts",
+                    "A policy requiring users to change passwords weekly",
+                    "A system that logs users out after one hour"
+                ],
+                correct: 1,
+                explanation: "Account lockout policies temporarily disable accounts after a set number of failed login attempts, protecting against brute force password attacks."
+            },
+            {
+                category: "Data Classification",
+                question: "What is the difference between data classification and data categorization?",
+                options: [
+                    "They are exactly the same thing",
+                    "Classification focuses on sensitivity/security; categorization focuses on organizational structure",
+                    "Classification is for files; categorization is for databases",
+                    "Categorization is more secure than classification"
+                ],
+                correct: 1,
+                explanation: "Data classification assigns security levels based on sensitivity (public, confidential, etc.), while categorization organizes data by type or purpose for business operations."
+            },
+            {
+                category: "Legal & Compliance",
+                question: "What is a Privacy Impact Assessment (PIA)?",
+                options: [
+                    "An assessment of firewall effectiveness",
+                    "A systematic process to evaluate privacy risks in projects or systems handling personal data",
+                    "A financial audit of privacy costs",
+                    "A test of encryption strength"
+                ],
+                correct: 1,
+                explanation: "A PIA is a systematic assessment process used to identify and minimize privacy risks in projects, systems, or initiatives that involve personal data processing."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let selectedAnswer = null;
+
+        function initQuiz() {
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const quizContent = document.getElementById('quizContent');
+            const q = questions[currentQuestion];
+            
+            let optionsHTML = '';
+            q.options.forEach((option, index) => {
+                optionsHTML += `
+                    <div class="option" onclick="selectAnswer(${index})">
+                        ${option}
+                    </div>
+                `;
+            });
+
+            quizContent.innerHTML = `
+                <div class="question-container active">
+                    <div class="question-header">
+                        <div class="category-badge">${q.category}</div>
+                        <div class="question-number">Question ${currentQuestion + 1} of 30</div>
+                        <div class="question-text">${q.question}</div>
+                    </div>
+                    <div class="options" id="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                    <div class="buttons">
+                        <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+                            ${currentQuestion < 29 ? '→ Next Question' : '✓ Finish Quiz'}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            updateProgress();
+        }
+
+        function selectAnswer(index) {
+            if (selectedAnswer !== null) return;
+
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            const q = questions[currentQuestion];
+
+            options.forEach((option, i) => {
+                option.classList.add('disabled');
+                if (i === q.correct) {
+                    option.classList.add('correct');
+                }
+                if (i === index && i !== q.correct) {
+                    option.classList.add('incorrect');
+                }
+            });
+
+            if (index === q.correct) {
+                correctAnswers++;
+                score += Math.round(100 / 30);
+                feedback.className = 'feedback correct show';
+                feedback.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+            } else {
+                wrongAnswers++;
+                feedback.className = 'feedback incorrect show';
+                feedback.innerHTML = `<strong>✗ Incorrect.</strong> ${q.explanation}`;
+            }
+
+            updateScore();
+            nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            selectedAnswer = null;
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('correct').textContent = correctAnswers;
+            document.getElementById('wrong').textContent = wrongAnswers;
+        }
+
+        function updateProgress() {
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showResults() {
+            const percentage = (correctAnswers / questions.length) * 100;
+            let message = '';

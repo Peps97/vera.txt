@@ -1,0 +1,32 @@
+cd- Change directories
+
+pwd- present working directories
+
+ls- list files and directories
+
+touch- is used to create a new, empty file. touch filename
+
+echo- used to create a new file with content eg echo "Hello,World!">newfile.txt
+
+nano- is used to edit file using a simple text editor e.g nano example.txt, x to leave
+
+cat- is used to display the content of a file eg cat example.txt
+
+mkdir- make directories is used to create or make directory e.g mkdir example
+
+mv- mv- is used to move or rename a file
+
+cp- it is used to copy file
+
+sudo- super user do
+
+
+types of Linux
+ubuntu
+mint
+kali
+Debian
+
+Linux is an operating system, operating system is the main software that controls the computer hardware.
+
+VMware is a virtualization software, is like running a computer in another computer. Think of Computer as your house vmware allows you to create many small rooms inside the houde

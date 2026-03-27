@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Quiz - Asset Security, Legal Framework & VeraCrypt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+
+        .quiz-content {
+            padding: 30px;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .question-card.answered-correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+
+        .question-card.answered-incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .question-card.answered-correct .question-number {
+            background: #28a745;
+        }
+
+        .question-card.answered-incorrect .question-number {
+            background: #dc3545;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+
+        .options {
+            margin-top: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 16px;
+            color: #495057;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .feedback strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .results {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 10px;
+            margin: 20px;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .results h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .reset-btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .badge-asset {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-legal {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge-veracrypt {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+
+            .quiz-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Security Professional Quiz</h1>
+            <p>Test Your Knowledge on Asset Security, Legal Framework & VeraCrypt</p>
+        </div>
+
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-label">Total Questions</div>
+                <div class="info-value">20</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Score</div>
+                <div class="info-value" id="scoreDisplay">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Answered</div>
+                <div class="info-value" id="answeredDisplay">0</div>
+            </div>
+        </div>
+
+        <div class="quiz-content" id="quizContent">
+            <!-- Questions will be dynamically inserted here -->
+        </div>
+
+        <button class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button>
+
+        <div class="results" id="results">
+            <h2>Quiz Complete!</h2>
+            <div class="score-display" id="finalScore"></div>
+            <p id="resultMessage"></p>
+            <button class="reset-btn" onclick="resetQuiz()">Retake Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                category: "asset",
+                question: "What is the primary purpose of asset classification in information security?",
+                options: [
+                    "To determine the value and protection requirements of organizational assets",
+                    "To reduce the cost of information systems",
+                    "To eliminate the need for security controls",
+                    "To increase the speed of data processing"
+                ],
+                correct: 0,
+                explanation: "Asset classification helps organizations determine the value of their assets and implement appropriate protection measures based on their criticality and sensitivity."
+            },
+            {
+                id: 2,
+                category: "asset",
+                question: "Which of the following is NOT a typical asset classification level?",
+                options: [
+                    "Public",
+                    "Internal",
+                    "Confidential",
+                    "Encrypted"
+                ],
+                correct: 3,
+                explanation: "Encrypted is a security control, not a classification level. Typical levels include Public, Internal, Confidential, and Secret/Top Secret."
+            },
+            {
+                id: 3,
+                category: "asset",
+                question: "What does the term 'data remanence' refer to in asset security?",
+                options: [
+                    "The frequency of data backups",
+                    "Residual data that remains after deletion attempts",
+                    "The speed at which data is transmitted",
+                    "Data that is actively being used"
+                ],
+                correct: 1,
+                explanation: "Data remanence is the residual representation of data that remains even after attempts have been made to remove or erase it, which poses security risks."
+            },
+            {
+                id: 4,
+                category: "asset",
+                question: "Which method provides the highest assurance of data destruction on magnetic media?",
+                options: [
+                    "Formatting the drive",
+                    "Deleting files and emptying recycle bin",
+                    "Degaussing or physical destruction",
+                    "Overwriting with zeros once"
+                ],
+                correct: 2,
+                explanation: "Degaussing (using magnetic fields to erase data) or physical destruction provides the highest assurance that data cannot be recovered from magnetic media."
+            },
+            {
+                id: 5,
+                category: "asset",
+                question: "What is the primary purpose of a data retention policy?",
+                options: [
+                    "To keep all data indefinitely",
+                    "To define how long different types of data should be kept",
+                    "To encrypt all stored data",
+                    "To prevent data from being accessed"
+                ],
+                correct: 1,
+                explanation: "A data retention policy specifies how long different types of data should be retained based on legal, regulatory, and business requirements before secure disposal."
+            },
+            {
+                id: 6,
+                category: "asset",
+                question: "In the context of asset security, what does 'scoping' refer to?",
+                options: [
+                    "Determining which assets and systems fall under security requirements",
+                    "The physical size of storage devices",
+                    "The network bandwidth available",
+                    "The number of employees in an organization"
+                ],
+                correct: 0,
+                explanation: "Scoping is the process of identifying which assets, systems, and processes are within the boundary of a security program or compliance requirement."
+            },
+            {
+                id: 7,
+                category: "legal",
+                question: "What is the primary purpose of the General Data Protection Regulation (GDPR)?",
+                options: [
+                    "To regulate cryptocurrency transactions",
+                    "To protect the privacy and personal data of EU citizens",
+                    "To standardize computer hardware across Europe",
+                    "To promote open-source software"
+                ],
+                correct: 1,
+                explanation: "GDPR is a comprehensive data protection law that regulates how personal data of EU citizens must be collected, processed, stored, and protected."
+            },
+            {
+                id: 8,
+                category: "legal",
+                question: "Which legal framework primarily governs the protection of health information in the United States?",
+                options: [
+                    "FISMA",
+                    "HIPAA",
+                    "SOX",
+                    "GLBA"
+                ],
+                correct: 1,
+                explanation: "The Health Insurance Portability and Accountability Act (HIPAA) establishes national standards for protecting sensitive patient health information in the US."
+            },
+            {
+                id: 9,
+                category: "legal",
+                question: "What does 'due diligence' mean in a legal and security context?",
+                options: [
+                    "Paying fines on time",
+                    "Reasonable steps taken to avoid harm or comply with legal requirements",
+                    "Hiring more security staff",
+                    "Installing antivirus software"
+                ],
+                correct: 1,
+                explanation: "Due diligence refers to the reasonable care and effort that a prudent person or organization should take to avoid harm and comply with legal obligations."
+            },
+            {
+                id: 10,
+                category: "legal",
+                question: "What is the main difference between a 'law' and a 'regulation'?",
+                options: [
+                    "Laws are created by legislative bodies; regulations are created by government agencies",
+                    "Regulations are more important than laws",
+                    "Laws only apply to businesses; regulations apply to individuals",
+                    "There is no difference"
+                ],
+                correct: 0,
+                explanation: "Laws are enacted by legislative bodies (like Congress), while regulations are detailed rules created by government agencies to implement and enforce laws."
+            },
+            {
+                id: 11,
+                category: "legal",
+                question: "Under most data protection laws, what is a 'data controller'?",
+                options: [
+                    "The physical storage device",
+                    "The entity that determines the purposes and means of processing personal data",
+                    "The software used to manage databases",
+                    "The network administrator"
+                ],
+                correct: 1,
+                explanation: "A data controller is the organization or entity that decides why and how personal data is processed, bearing primary responsibility for compliance."
+            },
+            {
+                id: 12,
+                category: "legal",
+                question: "What is 'chain of custody' in digital forensics?",
+                options: [
+                    "The order of management in a company",
+                    "Documentation tracking evidence handling from collection to court presentation",
+                    "The sequence of encryption algorithms used",
+                    "The hierarchy of file systems"
+                ],
+                correct: 1,
+                explanation: "Chain of custody is the chronological documentation showing the seizure, custody, control, transfer, and analysis of evidence to ensure its integrity and admissibility in court."
+            },
+            {
+                id: 13,
+                category: "legal",
+                question: "What does 'safe harbor' refer to in data protection?",
+                options: [
+                    "Physical security measures for data centers",
+                    "Legal provisions that protect organizations from liability if they meet certain conditions",
+                    "Encrypted network connections",
+                    "Backup storage locations"
+                ],
+                correct: 1,
+                explanation: "Safe harbor provisions provide legal protection from liability when organizations comply with specific guidelines or standards, particularly in cross-border data transfers."
+            },
+            {
+                id: 14,
+                category: "veracrypt",
+                question: "What type of encryption software is VeraCrypt?",
+                options: [
+                    "Network encryption tool",
+                    "Email encryption service",
+                    "Disk encryption software",
+                    "Password manager"
+                ],
+                correct: 2,
+                explanation: "VeraCrypt is free, open-source disk encryption software used to create encrypted volumes and encrypt entire partitions or storage devices."
+            },
+            {
+                id: 15,
+                category: "veracrypt",
+                question: "VeraCrypt is a fork of which discontinued encryption software?",
+                options: [
+                    "BitLocker",
+                    "TrueCrypt",
+                    "FileVault",
+                    "PGP"
+                ],
+                correct: 1,
+                explanation: "VeraCrypt was created as a fork of TrueCrypt after TrueCrypt was discontinued in 2014, with enhanced security features and continued development."
+            },
+            {
+                id: 16,
+                category: "veracrypt",
+                question: "What is a 'hidden volume' in VeraCrypt?",
+                options: [
+                    "A volume stored in cloud storage",
+                    "An encrypted volume within another encrypted volume for plausible deniability",
+                    "A volume that cannot be accessed by any user",
+                    "A temporary volume that deletes itself"
+                ],
+                correct: 1,
+                explanation: "A hidden volume is an encrypted volume created within another VeraCrypt volume, providing plausible deniability by allowing users to reveal only the outer volume if coerced."
+            },
+            {
+                id: 17,
+                category: "veracrypt",
+                question: "Which encryption algorithms does VeraCrypt support?",
+                options: [
+                    "Only AES",
+                    "AES, Serpent, Twofish, and combinations thereof",
+                    "Only RSA",
+                    "DES and 3DES only"
+                ],
+                correct: 1,
+                explanation: "VeraCrypt supports multiple encryption algorithms including AES, Serpent, and Twofish, and allows cascading (combining) these algorithms for enhanced security."
+            },
+            {
+                id: 18,
+                category: "veracrypt",
+                question: "What is the purpose of the VeraCrypt 'keyfile' feature?",
+                options: [
+                    "To store encryption keys on the hard drive",
+                    "To provide an additional authentication factor beyond the password",
+                    "To automatically generate passwords",
+                    "To share encrypted volumes with others"
+                ],
+                correct: 1,
+                explanation: "A keyfile is an additional file used along with the password to decrypt a volume, providing two-factor authentication and enhanced security."
+            },
+            {
+                id: 19,
+                category: "veracrypt",
+                question: "What is 'PIM' in VeraCrypt?",
+                options: [
+                    "Personal Identity Manager",
+                    "Personal Iterations Multiplier - affects number of hash iterations",
+                    "Primary Index Method",
+                    "Protected Information Mode"
+                ],
+                correct: 1,
+                explanation: "PIM (Personal Iterations Multiplier) allows users to specify the number of iterations used by the header key derivation function, affecting security and mount time."
+            },
+            {
+                id: 20,
+                category: "veracrypt",
+                question: "Can VeraCrypt encrypt the entire system partition including the operating system?",
+                options: [
+                    "No, it only encrypts data partitions",
+                    "Yes, it supports full system encryption with pre-boot authentication",
+                    "Only on Linux systems",
+                    "Only with special hardware"
+                ],
+                correct: 1,
+                explanation: "VeraCrypt can encrypt the entire system partition, including the OS, requiring pre-boot authentication before Windows starts to decrypt and boot the system."
+            }
+        ];
+
+        let userAnswers = {};
+        let score = 0;
+
+        function getCategoryBadge(category) {
+            const badges = {
+                'asset': '<span class="category-badge badge-asset">Asset Security</span>',
+                'legal': '<span class="category-badge badge-legal">Legal Framework</span>',
+                'veracrypt': '<span class="category-badge badge-veracrypt">VeraCrypt</span>'
+            };
+            return badges[category] || '';
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('quizContent');
+            container.innerHTML = questions.map(q => `
+                <div class="question-card" id="question-${q.id}">
+                    <div class="question-header">
+                        <div class="question-number">${q.id}</div>
+                        <div>
+                            <div class="question-text">${q.question}</div>
+                            ${getCategoryBadge(q.category)}
+                        </div>
+                    </div>
+                    <div class="options">
+                        ${q.options.map((option, index) => `
+                            <div class="option" onclick="selectOption(${q.id}, ${index})">
+                                <input type="radio" name="question-${q.id}" id="q${q.id}-opt${index}" value="${index}">
+                                <label for="q${q.id}-opt${index}">${option}</label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${q.id}"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectOption(questionId, optionIndex) {
+            userAnswers[questionId] = optionIndex;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answeredDisplay').textContent = answered;
+        }
+
+        function submitQuiz() {
+            if (Object.keys(userAnswers).length < questions.length) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+
+            score = 0;
+            questions.forEach(q => {
+                const questionCard = document.getElementById(`question-${q.id}`);
+                const feedback = document.getElementById(`feedback-${q.id}`);
+                const userAnswer = userAnswers[q.id];
+                const isCorrect = userAnswer === q.correct;
+
+                if (isCorrect) {
+                    score++;
+                    questionCard.classList.add('answered-correct');
+                    feedback.className = 'feedback correct show';
+                    feedback.innerHTML = `<strong>✓ Correct!</strong> ${q.explanation}`;
+                } else {
+                    questionCard.classList.add('answered-incorrect');
+                    feedback.className = 'feedback incorrect show';
+                    feedback.innerHTML = `<strong>✗ Incorrect</strong> The correct answer is: <strong>${q.options[q.correct]}</strong><br>${q.explanation}`;
+                }
+
+                // Highlight correct and incorrect options
+                const options = questionCard.querySelectorAll('.option');
+                options.forEach((opt, index) => {
+                    if (index === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (index === userAnswer && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                    opt.style.pointerEvents = 'none';
+                });
+            });
+
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('submitBtn').disabled = true;
+            showResults();
+        }
+
+        function showResults() {
+            const percentage = (score / questions.length * 100).toFixed(1);
+            const resultsDiv = document.getElementById('results');
+            const finalScore = document.getElementById('finalScore');
+            const resultMessage = document.getElementById('resultMessage');
+
+            finalScore.textContent = `${score} / ${questions.length} (${percentage}%)`;
+
+            if (percentage >= 90) {
+                resultMessage.textContent = 'Outstanding! You have excellent knowledge of security concepts!';
+            } else if (percentage >= 75) {
+                resultMessage.textContent = 'Great job! You have a strong understanding of security principles!';
+            } else if (percentage >= 60) {
+                resultMessage.textContent = 'Good effort! Review the feedback to strengthen your knowledge.';
+            } else {
+                resultMessage.textContent = 'Keep studying! Review the explanations and try again.';
+            }
+
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            score = 0;
+            document.getElementById('scoreDisplay').textContent = '0';
+            document.getElementById('answeredDisplay').textContent = '0';
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('results').classList.remove('show');
+            
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize quiz on load
+        renderQuestions();
+    </script>
+</body>
+</html>

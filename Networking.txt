@@ -1,0 +1,18 @@
+Networking deals with connection,things that are connected
+internet
+DHCP Dynamic Host configuration protocol
+
+Please    Do         Not           Throw         Sausage           pizza               away
+physical  datalink   Network       Transport      Session          presentable        Application
+
+
+
+comptia
+
+
+TCP and UDP
+
+html
+
+
+Go to Theforage.com and complete the tasks there

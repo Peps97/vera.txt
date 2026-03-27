@@ -1,0 +1,4 @@
+python is used in Cybersecurity because is it powerful, flexible and easy to learn cause of its easy syntax.
+we use python in cybersecurity beacuse it is easy to learn and read; python has a simple syntax,so cybersecurity experts can easily write and understand code even under pressure.
+it is great for automation, cybersecurity experts often automate tasks like scanning networks, monitoring logs and detecting suspicious activities, python makes automation fast and efficient.
+python has large number of libraries like scapy(which is used for sniffing and network scanning), Requests(sending HTTP requests), paramiko(SSH connections), crytography(encryption and decryption, socket(low level networking). in nutshell, python is used in cybersecurity because its easy, fast,powerful, and has many security focused libaries. it helps proffesionals write scripts and tools that protect systems and detect threats 

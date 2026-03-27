@@ -1,0 +1,160 @@
+CREATE DATABASE student_mgms;
+Create Table Learners (
+student_id SERIAL PRIMARY KEY,
+first_name VARCHAR(100) NOT NULL,
+last_name VARCHAR(100) NOT NULL,
+age INT,
+email VARCHAR(150) UNIQUE NOT NULL,
+enrollment_date DATE DEFAULT CURRENT_DATE
+);
+
+
+CREATE TABLE Course (
+course_id SERIAL PRIMARY KEY,
+course_name VARCHAR(100) NOT NULL,
+course_code VARCHAR(20) UNIQUE NOT NULL,
+credit_hours INT CHECK (credit_hours > 0)
+);
+
+CREATE TABLE Enrollment (
+enrollment_id SERIAL PRIMARY KEY,
+student_id INT REFERENCES
+Learners(student_id) ON DELETE CASCADE,
+course_id INT REFERENCES
+Course(course_id) ON DELETE CASCADE,
+grade CHAR(2) CHECK (grade IN ('A', 'B', 'C', 'D', 'E'))
+);
+
+INSERT INTO Learners (first_name, last_name, age, email) VALUES
+('Mary', 'John', 17, 'maryjohn@gmail.com'),
+('Henry', 'Godstime', 22, 'henrygodstime@gmail.com'),
+('Peps', 'Anya', 21, 'pepsanya@gmail.com'),
+('Chioma', 'Oke', 23, 'chiomaoke@gmail.com'),
+('Tryphena', 'Sunday', 19, 'tryphenasunday@gmail.com'),
+('Goodnews', 'Lucky', 24, 'goodnewslucky@gmail.com'),
+('Ugo', 'Okwe', 25, 'ugookwe@gmail.com'),
+('Rona', 'Oke', 18, 'ronaoke@gmail.com'),
+('Bina', 'John', 19, 'binajohn@gmail.com'),
+('Bright', 'Onah', 18, 'brightonah@gmail.com'),
+('Tehilah', 'Abu', 17, 'tehilaabu@gmail.com'),
+('Sam', 'Dung', 26, 'samdung@gmail.com'),
+('Dora', 'Johnson', 23, 'dorajohnson@gmail.com'),
+('Kay', 'Yin', 27, 'kayyin@gmail.com'),
+('Mary', 'Cindy', 25, 'marycindy@gmail.com'),
+('Marvin', 'Morrison', 26, 'marvinmorrison@gmail.com'),
+('Wilson', 'wart', 22, 'wilsonwart@gmail.com'),
+('Mike', 'Odeh', 21, 'mikeode@gmail.com'),
+('Ene', 'Awordi', 24, 'eneawordi@gmail.com'),
+('Doubra', 'Celeb', 20, 'doubraceleb@gmail.com'),
+('Martha', 'Okoro', 24, 'marthaokoro@gmail.com'),
+('Bina', 'Awa', 19, 'binaawa@gmail.com'),
+('Wisdom', 'Ade', 18, 'wisdomade'),
+('Eniola', 'Wale', 20, 'eniolawale@gmail.com'),
+('Moshood', 'Abo', 27, 'moshoodabo@gmail.com'),
+('Peace', 'John', 22, 'peacejohn@gmail.com'),\
+('Gift', 'Zima', 26, 'giftzima@gmail.com'),
+('Chuks', 'Stan', 28, 'chukstan@gmail.com'),
+('Peps', 'Chi', 21, 'pepschi@gmail.com'),
+('Chioma', 'Purity', 25, 'chiomapurity@gmail.com');
+
+INSERT INTO Course (course_name, course_code, credit_hours)VALUES
+('Mathematics', 'MTH101', 3),
+('English', 'ENG101', 3),
+('Physics', 'PHY101', 3),
+('Chemistry', 'CHM101', 3),
+('Economics', 'ECO101', 3),
+('Accounting', 'ACC101', 3);
+SELECT student_id, first_name, last_name FROM Learners;
+
+INSERT INTO Enrollment (student_id, course_id, grade)VALUES
+(1, 1, 'A'),
+(2, 2, 'B'),
+(3, 3, 'C'),
+(4, 4, 'D'),
+(5, 5, 'E'),
+(6, 1, 'A'),
+(7, 2, 'C'),
+(8, 3, 'A'),
+(9, 6, 'B' ),
+(10, 6, 'C'),
+(11, 4, 'B'),
+(12, 5, 'D'), 
+(13, 1, 'E'),
+(14, 6, 'A'),
+(15, 3, 'B'),
+(16, 1, 'A'),
+(17, 2, 'B'),
+(18, 3, 'C'),
+(19, 4, 'D'),
+(20, 5, 'A'),
+(21, 6, 'B'),
+(22, 1, 'C'),
+(23, 2, 'D'),
+(24, 3, 'E'),
+(25, 4, 'A'),
+(26, 5, 'B'),
+(27, 6, 'C'),
+(28, 1, 'A'),
+(29, 2, 'A'),
+(30, 5, 'B');
+
+SELECT current_database();
+
+SELECT student_id, first_name, last_name, email FROM Learners;
+
+SELECT COUNT(*) FROM Learners;
+
+SELECT * FROM Course;
+
+SELECT * FROM Enrollment;
+
+SELECT * FROM Learners;
+
+SELECT l.first_name, l.last_name,
+c.course_name, e.grade
+FROM Learners l
+JOIN Enrollment e ON l.student_id = e.student_id
+JOIN course c ON e.course_id = c.course_id
+WHERE l.first_name = 'Mary';
+
+SELECT l.first_name, l.last_name,
+c.course_name, e.grade
+FROM Learners l
+JOIN Enrollment e ON l.student_id = e.student_id
+JOIN courses c ON e.course_id = c.course_id
+WHERE e.grade = 'A';
+
+SELECT l.first_name, l.last_name,
+c.course_name, e.grade
+FROM Learners l
+JOIN Enrollment e ON l.student_id = e.student_id
+Join courses c ON e.course_id = c.course_id
+WHERE e.grade = 'B';
+
+SELECT c.course_name, COUNT(e.student_id)
+AS total_Learners
+FROM courses c
+LEFT JOIN Enrollments e ON c.course_id =
+e.course_id
+GROUP BY c.course_name;
+
+CREATE VIEW student_cgpa AS
+SELECT l.student_id, l.first_name,
+l.last_name,
+       ROUND(AVG(
+	       CASE grade
+		        WHEN 'A' THEN 4.0
+				WHEN 'B' THEN 3.0
+				WHEN 'C' THEN 2.0
+				WHEN 'D' THEN 1.0
+				ELSE 0.0
+				END
+		),2) AS CGPA
+FROM Learners l
+JOIN Enrollments e ON l.student_id = e.student_id
+GROUP BY l.student_id, l.first_name, l.last_name;
+
+SELECT * FROM student_cgpa;
+
+
+

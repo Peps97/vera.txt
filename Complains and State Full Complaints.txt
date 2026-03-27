@@ -1,0 +1,5 @@
+Data Visualization:
+>> Show the All Complaints by State
+>> Show the All complaints by submitted to Product 
+>> Submitted via by Number of Complaints
+>> Show the product by Num of complaint with constant line of 15k Complaints

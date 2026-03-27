@@ -1,0 +1,9 @@
+using OOP to build a calculator 
+, the calculator will have certain function
+## the addition
+## multiplication
+# subtraction
+# division
+floor division
+exponential
+backend and frontend

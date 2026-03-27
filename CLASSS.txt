@@ -1,0 +1,28 @@
+4- read
+
+2- write
+
+1- excute
+
+0- no permission at all
+
+
+https://whois.domaintools.com/blueghostinsights.com
+Go through the website and write an Analysis on it, in your findings tel
+l me what i should protect for security purposes
+
+
+
+sudo cp /etc/ssh/sshd_config/etc/ssh/sshd_config backup
+sudo nano /etc/ssh/sshd_config
+
+sudo sshd -t
+
+sudo systemctl restart ssh
+sudo systemctl restart sshd
+
+
+
+
+
+Kali

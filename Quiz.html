@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security & Compliance Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --card: #161b22;
+    --border: #21262d;
+    --accent: #00d4aa;
+    --accent2: #ff6b35;
+    --accent3: #7c6af7;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --correct: #1a4a2e;
+    --correct-border: #2ea043;
+    --wrong: #3d1515;
+    --wrong-border: #da3633;
+    --correct-text: #56d364;
+    --wrong-text: #f85149;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .header .badge {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .header h1 span { color: var(--accent); }
+
+  .header p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 130px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-val.green { color: var(--accent); }
+  .stat-val.orange { color: var(--accent2); }
+  .stat-val.purple { color: var(--accent3); }
+  .stat-val.yellow { color: #f7c948; }
+
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* PROGRESS BAR */
+  .progress-track {
+    background: var(--border);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* FILTER TABS */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+    display: block;
+  }
+
+  .question-card:hover { border-color: #30363d; }
+  .question-card.answered-correct { border-color: var(--correct-border); background: var(--correct); }
+  .question-card.answered-wrong { border-color: var(--wrong-border); background: var(--wrong); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .q-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: rgba(0,212,170,0.1);
+    border: 1px solid rgba(0,212,170,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-category {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .cat-asset { background: rgba(124,106,247,0.15); color: var(--accent3); border: 1px solid rgba(124,106,247,0.3); }
+  .cat-legal { background: rgba(255,107,53,0.15); color: var(--accent2); border: 1px solid rgba(255,107,53,0.3); }
+  .cat-data { background: rgba(0,212,170,0.15); color: var(--accent); border: 1px solid rgba(0,212,170,0.3); }
+  .cat-risk { background: rgba(247,201,72,0.15); color: #f7c948; border: 1px solid rgba(247,201,72,0.3); }
+
+  .q-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .option-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(0,212,170,0.05);
+    transform: translateX(3px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn.correct {
+    border-color: var(--correct-border);
+    background: rgba(46,160,67,0.15);
+    color: var(--correct-text);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--wrong-border);
+    background: rgba(218,54,51,0.15);
+    color: var(--wrong-text);
+  }
+
+  .option-letter {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+    background: var(--border);
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .option-btn.correct .option-letter { background: var(--correct-border); color: #fff; }
+  .option-btn.wrong .option-letter { background: var(--wrong-border); color: #fff; }
+
+  /* EXPLANATION */
+  .explanation {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    display: none;
+  }
+
+  .explanation.show { display: block; animation: fadeIn 0.3s ease; }
+  .explanation strong { color: var(--accent); font-weight: 500; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* STATUS ICON */
+  .status-icon {
+    margin-left: auto;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: block;
+    margin: 40px auto 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover { background: var(--accent); color: var(--bg); }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* Score result */
+  .score-banner {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .score-banner.show { display: block; }
+  .score-banner h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
+  .score-banner p { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header class="header">
+    <div class="badge">Professional Certification Prep</div>
+    <h1>Security &amp; <span>Compliance</span><br>Quiz Bank</h1>
+    <p>Asset Security · Legal Framework · Data Classification · Risk Management</p>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val green" id="stat-answered">0</div>
+      <div class="stat-label">Answered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val orange" id="stat-correct">0</div>
+      <div class="stat-label">Correct</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val purple" id="stat-wrong">0</div>
+      <div class="stat-label">Wrong</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val yellow" id="stat-score">0%</div>
+      <div class="stat-label">Score</div>
+    </div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterQuestions('all')">All (50)</button>
+    <button class="filter-btn" onclick="filterQuestions('asset')">Asset Security</button>
+    <button class="filter-btn" onclick="filterQuestions('legal')">Legal Framework</button>
+    <button class="filter-btn" onclick="filterQuestions('data')">Data Classification</button>
+    <button class="filter-btn" onclick="filterQuestions('risk')">Risk Management</button>
+  </div>
+
+  <div class="score-banner" id="score-banner">
+    <h2 id="final-score-text">🎉 Quiz Complete!</h2>
+    <p id="final-score-sub">You answered all 50 questions.</p>
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <button class="reset-btn" onclick="resetQuiz()">↺ Reset Quiz</button>
+</div>
+
+<script>
+const questions = [
+  // ── ASSET SECURITY (1–15) ──
+  {
+    id: 1, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which of the following BEST describes the purpose of an asset inventory in information security?',
+    options: ['To track hardware purchases for accounting', 'To identify and manage all assets that require protection', 'To monitor employee activity on company devices', 'To schedule software licensing renewals'],
+    answer: 1,
+    explain: 'An asset inventory identifies all assets (hardware, software, data) requiring protection so that appropriate controls can be applied. It is a foundational step in any security program.'
+  },
+  {
+    id: 2, cat: 'asset', catLabel: 'Asset Security',
+    q: 'What is the PRIMARY goal of data retention policies?',
+    options: ['Reduce storage costs by deleting old data', 'Ensure data is kept for legally and operationally required periods, then securely destroyed', 'Archive all company data indefinitely', 'Improve database query performance'],
+    answer: 1,
+    explain: 'Retention policies balance legal/regulatory requirements, operational needs, and secure disposal to prevent unauthorized access to obsolete data and to reduce liability.'
+  },
+  {
+    id: 3, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which media sanitization method provides the HIGHEST assurance when disposing of a magnetic hard drive containing Top Secret data?',
+    options: ['Overwriting with zeros once', 'Degaussing', 'Physical destruction (shredding)', 'Low-level format'],
+    answer: 2,
+    explain: 'Physical destruction (shredding/disintegration) provides the highest assurance that data cannot be recovered, especially for highly sensitive media. Degaussing alone may not be sufficient for modern perpendicular drives.'
+  },
+  {
+    id: 4, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which concept ensures that a data owner is responsible for defining appropriate access controls for their data?',
+    options: ['Separation of duties', 'Data custodianship', 'Data ownership', 'Least privilege'],
+    answer: 2,
+    explain: 'The data owner (typically a business manager) is accountable for classifying data and defining who should have access. The custodian (IT) implements those controls technically.'
+  },
+  {
+    id: 5, cat: 'asset', catLabel: 'Asset Security',
+    q: 'A company transfers ownership of equipment to a third party. Before doing so, what MUST be performed?',
+    options: ['Asset depreciation calculation', 'Media sanitization to remove all data', 'Network reconfiguration', 'Software license transfer'],
+    answer: 1,
+    explain: 'Before transferring or disposing of any asset, media sanitization (clearing, purging, or destroying data) must be performed to prevent unauthorized data disclosure.'
+  },
+  {
+    id: 6, cat: 'asset', catLabel: 'Asset Security',
+    q: 'What does "scoping" mean in the context of asset security baselines?',
+    options: ['Identifying all threats to an asset', 'Limiting the applicability of baseline controls to relevant systems', 'Defining the financial value of an asset', 'Enumerating all user accounts on a system'],
+    answer: 1,
+    explain: 'Scoping is the process of excluding baseline security controls that do not apply to a specific environment or technology, tailoring the security baseline appropriately.'
+  },
+  {
+    id: 7, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which of the following BEST represents the concept of "tailoring" a security baseline?',
+    options: ['Removing all security controls to improve performance', 'Adjusting baseline controls to fit the specific environment or mission', 'Applying the strictest possible controls to all systems', 'Outsourcing security responsibilities to a vendor'],
+    answer: 1,
+    explain: 'Tailoring involves modifying a security baseline by supplementing, adjusting, or applying compensating controls to meet mission needs while maintaining appropriate protection.'
+  },
+  {
+    id: 8, cat: 'asset', catLabel: 'Asset Security',
+    q: 'An asset\'s value to an attacker is called:',
+    options: ['Residual risk', 'Asset valuation', 'Threat value', 'Exposure factor'],
+    answer: 1,
+    explain: 'Asset valuation quantifies how valuable an asset is—both to the organization and potentially to an attacker. This informs prioritization of protective controls.'
+  },
+  {
+    id: 9, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which term refers to the protection of data from unauthorized disclosure while it is stored on a device?',
+    options: ['Data in transit protection', 'Data at rest protection', 'Data in use protection', 'Data lifecycle management'],
+    answer: 1,
+    explain: 'Data at rest refers to stored data on any persistent media. Encryption of storage, access controls, and physical security are common controls.'
+  },
+  {
+    id: 10, cat: 'asset', catLabel: 'Asset Security',
+    q: 'What is the MAIN purpose of a Configuration Management Database (CMDB)?',
+    options: ['Store encrypted user passwords', 'Maintain records of IT assets and their relationships', 'Automate patch deployment across systems', 'Generate compliance audit reports'],
+    answer: 1,
+    explain: 'A CMDB tracks configuration items (CIs), their attributes, and relationships, supporting change management, incident response, and asset tracking.'
+  },
+  {
+    id: 11, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which of these is an example of protecting data in use?',
+    options: ['Encrypting a database volume', 'Using TLS to transmit data', 'Applying memory encryption on a running virtual machine', 'Hashing passwords before storage'],
+    answer: 2,
+    explain: 'Data in use is data actively being processed in RAM or CPU registers. Memory encryption (e.g., AMD SEV, Intel TME) protects it from physical memory attacks.'
+  },
+  {
+    id: 12, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which control type is BEST suited to prevent an employee from accidentally emailing sensitive data to an external party?',
+    options: ['Intrusion detection system', 'Data Loss Prevention (DLP) solution', 'Vulnerability scanner', 'Firewall rule'],
+    answer: 1,
+    explain: 'DLP solutions inspect content and context of outbound communications, blocking or alerting on transmissions that contain sensitive data matching defined policies.'
+  },
+  {
+    id: 13, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Shadow IT refers to:',
+    options: ['Backup systems used in disaster recovery', 'IT systems or software used without organizational approval', 'Security monitoring conducted after hours', 'Redundant data centers in different geographic locations'],
+    answer: 1,
+    explain: 'Shadow IT describes any hardware, software, or cloud services used by employees without explicit IT department knowledge or approval, creating unmanaged security risks.'
+  },
+  {
+    id: 14, cat: 'asset', catLabel: 'Asset Security',
+    q: 'What does "data remanence" mean?',
+    options: ['The process of restoring data from backup', 'Residual data that remains on media after deletion or erasure attempts', 'Encryption key management over time', 'The legal obligation to preserve data for litigation'],
+    answer: 1,
+    explain: 'Data remanence is the phenomenon where deleted or erased data can sometimes still be recovered through forensic techniques, making proper sanitization critical.'
+  },
+  {
+    id: 15, cat: 'asset', catLabel: 'Asset Security',
+    q: 'Which of the following is NOT a recognized media sanitization method per NIST SP 800-88?',
+    options: ['Clear', 'Purge', 'Destroy', 'Archive'],
+    answer: 3,
+    explain: 'NIST SP 800-88 defines three sanitization categories: Clear (overwrite), Purge (cryptographic erase/degauss), and Destroy (physical). Archive is a retention method, not sanitization.'
+  },
+
+  // ── LEGAL FRAMEWORK (16–28) ──
+  {
+    id: 16, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'The GDPR applies to organizations that:',
+    options: ['Are headquartered within the EU only', 'Process personal data of EU residents, regardless of where the organization is located', 'Have more than 500 employees in the EU', 'Are publicly traded on EU stock exchanges'],
+    answer: 1,
+    explain: 'GDPR has extraterritorial scope—it applies to any organization that processes personal data of EU data subjects, regardless of the organization\'s location.'
+  },
+  {
+    id: 17, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'Under GDPR, how quickly must a personal data breach be reported to the supervisory authority once discovered?',
+    options: ['Immediately, within 1 hour', 'Within 72 hours', 'Within 30 days', 'Within 90 days'],
+    answer: 1,
+    explain: 'Article 33 of GDPR requires notification to the supervisory authority within 72 hours of becoming aware of a breach (where it is likely to result in risk to individuals).'
+  },
+  {
+    id: 18, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'What is the difference between a Data Controller and a Data Processor under GDPR?',
+    options: ['Controller collects data; Processor deletes it', 'Controller determines the purpose and means of processing; Processor processes on behalf of the Controller', 'Controller is the regulator; Processor is the company', 'Controller encrypts data; Processor stores it'],
+    answer: 1,
+    explain: 'The Data Controller decides why and how personal data is processed. The Data Processor carries out processing under the Controller\'s instructions, with different liability obligations for each.'
+  },
+  {
+    id: 19, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'Which U.S. federal law governs the privacy of health information and requires safeguards for Protected Health Information (PHI)?',
+    options: ['FERPA', 'GLBA', 'HIPAA', 'SOX'],
+    answer: 2,
+    explain: 'HIPAA (Health Insurance Portability and Accountability Act) mandates administrative, physical, and technical safeguards for PHI. Its Security Rule specifically addresses electronic PHI (ePHI).'
+  },
+  {
+    id: 20, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'The Sarbanes-Oxley Act (SOX) primarily regulates:',
+    options: ['Consumer credit reporting agencies', 'Financial disclosures and internal controls of publicly traded companies', 'Import/export of encryption technology', 'Telecommunications privacy'],
+    answer: 1,
+    explain: 'SOX Section 302 and 404 require publicly traded companies to maintain and report on adequate internal controls over financial reporting, with significant penalties for non-compliance.'
+  },
+  {
+    id: 21, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'Which legal concept holds that intellectual property can be protected without registration through continuous business use?',
+    options: ['Copyright', 'Patent', 'Trade secret', 'Trademark'],
+    answer: 2,
+    explain: 'Trade secrets are protected as long as reasonable steps are taken to maintain their secrecy, requiring no registration. Examples include formulas, processes, and proprietary algorithms.'
+  },
+  {
+    id: 22, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'An organization is required to preserve evidence related to anticipated litigation. This obligation is known as:',
+    options: ['Chain of custody', 'Legal hold (litigation hold)', 'E-discovery', 'Subpoena compliance'],
+    answer: 1,
+    explain: 'A legal hold (litigation hold) is a directive to preserve all potentially relevant electronically stored information (ESI) and physical records once litigation is reasonably anticipated.'
+  },
+  {
+    id: 23, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'PCI DSS applies to any organization that:',
+    options: ['Employs more than 1,000 people', 'Stores, processes, or transmits cardholder data', 'Has a website with a shopping cart', 'Is a licensed financial institution'],
+    answer: 1,
+    explain: 'PCI DSS (Payment Card Industry Data Security Standard) applies to all entities involved in payment card processing—regardless of size—that store, process, or transmit cardholder data.'
+  },
+  {
+    id: 24, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'Which principle requires that personal data collected be adequate, relevant, and limited to what is necessary?',
+    options: ['Data minimization', 'Purpose limitation', 'Storage limitation', 'Data accuracy'],
+    answer: 0,
+    explain: 'Data minimization (GDPR Article 5(1)(c)) mandates that only data strictly necessary for the specified purpose is collected and retained, reducing privacy risk exposure.'
+  },
+  {
+    id: 25, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'What is the primary legal document that establishes security requirements between a service provider and its clients?',
+    options: ['Non-Disclosure Agreement (NDA)', 'Service Level Agreement (SLA)', 'Memorandum of Understanding (MOU)', 'Data Processing Agreement (DPA)'],
+    answer: 3,
+    explain: 'Under GDPR, a Data Processing Agreement (DPA) is mandatory between controllers and processors, documenting the nature, purpose, and security requirements for data processing.'
+  },
+  {
+    id: 26, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'Which type of law defines crimes against the state, society, or public order and carries penalties such as imprisonment?',
+    options: ['Civil law', 'Criminal law', 'Administrative law', 'Tort law'],
+    answer: 1,
+    explain: 'Criminal law addresses actions deemed harmful to society (e.g., computer fraud, unauthorized access) and is prosecuted by the government, potentially leading to fines or incarceration.'
+  },
+  {
+    id: 27, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'FERPA protects the privacy of:',
+    options: ['Federal government employees\' records', 'Educational records of students', 'Financial records of non-profit organizations', 'Medical records of military personnel'],
+    answer: 1,
+    explain: 'FERPA (Family Educational Rights and Privacy Act) protects the privacy of student educational records at institutions that receive federal funding, giving parents and eligible students certain rights.'
+  },
+  {
+    id: 28, cat: 'legal', catLabel: 'Legal Framework',
+    q: 'A company discovers that a former employee took source code when leaving. What legal theory is MOST applicable?',
+    options: ['Breach of contract only', 'Misappropriation of trade secrets', 'Patent infringement', 'Copyright fair use'],
+    answer: 1,
+    explain: 'Unauthorized taking of proprietary code by a departing employee constitutes misappropriation of trade secrets, actionable under the Defend Trade Secrets Act (DTSA) in the U.S.'
+  },
+
+  // ── DATA CLASSIFICATION (29–40) ──
+  {
+    id: 29, cat: 'data', catLabel: 'Data Classification',
+    q: 'What is the PRIMARY purpose of data classification?',
+    options: ['Reduce storage costs by tiering data', 'Ensure appropriate security controls are applied based on data sensitivity', 'Satisfy backup and recovery requirements', 'Improve search and retrieval performance'],
+    answer: 1,
+    explain: 'Data classification allows organizations to apply proportionate controls—more stringent protection for highly sensitive data and lower overhead for less sensitive data.'
+  },
+  {
+    id: 30, cat: 'data', catLabel: 'Data Classification',
+    q: 'In the U.S. government classification scheme, which label indicates the HIGHEST level of sensitivity?',
+    options: ['Confidential', 'Secret', 'Top Secret', 'Sensitive But Unclassified (SBU)'],
+    answer: 2,
+    explain: 'Top Secret is the highest U.S. government classification, used when unauthorized disclosure could cause exceptionally grave damage to national security.'
+  },
+  {
+    id: 31, cat: 'data', catLabel: 'Data Classification',
+    q: 'Which private-sector classification label is typically equivalent to government "Confidential"?',
+    options: ['Public', 'Internal use only', 'Proprietary / Private', 'Restricted'],
+    answer: 2,
+    explain: 'Many organizations use "Proprietary" or "Private" as an equivalent to government Confidential—sensitive business information that should be protected but is not critical infrastructure.'
+  },
+  {
+    id: 32, cat: 'data', catLabel: 'Data Classification',
+    q: 'Who is ultimately responsible for classifying a data asset?',
+    options: ['IT security team', 'Data custodian', 'Data owner', 'External auditor'],
+    answer: 2,
+    explain: 'The data owner (typically a business unit leader or senior manager) bears ultimate accountability for classifying data and setting access controls, even though IT implements them.'
+  },
+  {
+    id: 33, cat: 'data', catLabel: 'Data Classification',
+    q: 'A dataset contains customer names and purchase histories but no financial account numbers. This data should be classified as:',
+    options: ['Public', 'Internal / Private', 'Confidential', 'Top Secret'],
+    answer: 1,
+    explain: 'Customer names with purchase history is personally identifiable information (PII) and business-sensitive data, warranting at minimum an Internal/Private classification to restrict access.'
+  },
+  {
+    id: 34, cat: 'data', catLabel: 'Data Classification',
+    q: 'What does the concept of "aggregation" mean in the context of data classification?',
+    options: ['Combining data from multiple sources can create a higher sensitivity level than any single piece alone', 'Grouping data files for storage efficiency', 'Merging classified and unclassified data to reduce cost', 'Summarizing data for management reports'],
+    answer: 0,
+    explain: 'Aggregation is a key risk: combining low-sensitivity data elements (e.g., name + address + medical condition) can produce a dataset that warrants a higher classification.'
+  },
+  {
+    id: 35, cat: 'data', catLabel: 'Data Classification',
+    q: 'Which of the following is NOT a criterion typically used to classify data?',
+    options: ['Value to the organization', 'Legal and regulatory requirements', 'File size and storage location', 'Sensitivity of the information'],
+    answer: 2,
+    explain: 'Classification is based on value, sensitivity, legal obligations, and potential impact of disclosure—not on technical attributes like file size or physical location.'
+  },
+  {
+    id: 36, cat: 'data', catLabel: 'Data Classification',
+    q: 'An organization labels a document as "Internal Use Only." What does this imply?',
+    options: ['The document may be freely distributed to partners', 'The document should only be shared within the organization', 'The document requires encryption at rest', 'The document must be destroyed after reading'],
+    answer: 1,
+    explain: '"Internal Use Only" restricts distribution to employees and authorized internal parties. It does not mandate encryption but does restrict external sharing.'
+  },
+  {
+    id: 37, cat: 'data', catLabel: 'Data Classification',
+    q: 'What is "declassification" in the context of information security?',
+    options: ['Encrypting data before archiving', 'Formally reducing the sensitivity classification of data over time', 'Destroying obsolete classified media', 'Transferring data to a lower-security system'],
+    answer: 1,
+    explain: 'Declassification is the formal process of lowering a data asset\'s classification level, typically when the information is no longer sensitive or legally required to remain protected.'
+  },
+  {
+    id: 38, cat: 'data', catLabel: 'Data Classification',
+    q: 'Which framework is commonly used to classify data based on its impact on confidentiality, integrity, and availability?',
+    options: ['COBIT', 'FIPS 199 / NIST SP 800-60', 'ISO 27001 Annex A', 'ITIL v4'],
+    answer: 1,
+    explain: 'FIPS 199 (Standards for Security Categorization of Federal Information and Information Systems) and NIST SP 800-60 provide a framework to classify data by impact level (Low, Moderate, High) across the CIA triad.'
+  },
+  {
+    id: 39, cat: 'data', catLabel: 'Data Classification',
+    q: 'An employee discovers a document with no classification label. What is the BEST course of action?',
+    options: ['Treat it as public data', 'Treat it at the highest classification level until classified by the data owner', 'Destroy it immediately', 'Ignore it since it has no label'],
+    answer: 1,
+    explain: 'Unlabeled documents should be treated conservatively as potentially sensitive until the data owner reviews and assigns an appropriate classification.'
+  },
+  {
+    id: 40, cat: 'data', catLabel: 'Data Classification',
+    q: 'What is the role of a data custodian?',
+    options: ['Define data classification policies', 'Implement and maintain security controls as directed by the data owner', 'Determine legal retention requirements', 'Conduct data classification reviews annually'],
+    answer: 1,
+    explain: 'The data custodian (typically IT operations) is responsible for safekeeping—implementing backups, access controls, and other protections as specified by the data owner.'
+  },
+
+  // ── RISK MANAGEMENT (41–50) ──
+  {
+    id: 41, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Risk is BEST defined as:',
+    options: ['A known vulnerability in a system', 'The probability that a threat will exploit a vulnerability, resulting in impact', 'The financial value of a potential loss', 'An attack launched by a threat actor'],
+    answer: 1,
+    explain: 'Risk = Threat × Vulnerability × Impact (in various formulations). It represents the likelihood and consequences of a threat exploiting an existing vulnerability.'
+  },
+  {
+    id: 42, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Which risk response strategy involves purchasing insurance?',
+    options: ['Risk avoidance', 'Risk mitigation', 'Risk transfer', 'Risk acceptance'],
+    answer: 2,
+    explain: 'Risk transfer shifts the financial consequences of risk to a third party (e.g., insurer or outsourced vendor) without eliminating the underlying risk itself.'
+  },
+  {
+    id: 43, cat: 'risk', catLabel: 'Risk Management',
+    q: 'What is "residual risk"?',
+    options: ['Risk that has been completely eliminated by controls', 'Risk that remains after implementing security controls', 'The original risk before any controls are applied', 'Risk transferred to a third party'],
+    answer: 1,
+    explain: 'Residual risk is what remains after countermeasures are applied. Senior management must formally accept residual risk; it is rarely zero.'
+  },
+  {
+    id: 44, cat: 'risk', catLabel: 'Risk Management',
+    q: 'In a quantitative risk assessment, Single Loss Expectancy (SLE) is calculated as:',
+    options: ['Asset Value × Annual Rate of Occurrence', 'Asset Value × Exposure Factor', 'Threat Probability × Vulnerability Severity', 'Annual Loss Expectancy / 12'],
+    answer: 1,
+    explain: 'SLE = Asset Value (AV) × Exposure Factor (EF), where EF is the percentage of asset value lost in a single incident. This gives the monetary loss for one occurrence.'
+  },
+  {
+    id: 45, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Annual Loss Expectancy (ALE) is computed as:',
+    options: ['SLE + ARO', 'SLE × ARO', 'AV × EF × ARO', 'AV / ARO'],
+    answer: 1,
+    explain: 'ALE = SLE × ARO (Annual Rate of Occurrence). It provides the expected annual monetary loss and is used to justify the cost of security controls (controls costing less than ALE reduction are cost-effective).'
+  },
+  {
+    id: 46, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Which risk assessment approach uses numerical values and financial calculations to quantify risk?',
+    options: ['Qualitative risk assessment', 'Quantitative risk assessment', 'Hybrid risk assessment', 'Threat modeling'],
+    answer: 1,
+    explain: 'Quantitative risk assessment assigns monetary or numerical values to assets, threats, and impacts, producing concrete figures like ALE that aid cost-benefit analysis of controls.'
+  },
+  {
+    id: 47, cat: 'risk', catLabel: 'Risk Management',
+    q: 'A risk heat map is MOST associated with which type of risk assessment?',
+    options: ['Quantitative', 'Qualitative', 'Actuarial', 'Monte Carlo simulation'],
+    answer: 1,
+    explain: 'Qualitative risk assessments use descriptive scales (High/Medium/Low) and visualizations like heat maps to rank risks by likelihood and impact without precise financial figures.'
+  },
+  {
+    id: 48, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Which document formally acknowledges that management has reviewed residual risks and decided to accept them?',
+    options: ['Business Impact Analysis (BIA)', 'Risk Register', 'Statement of Applicability (SoA)', 'Risk Acceptance Statement'],
+    answer: 3,
+    explain: 'A Risk Acceptance Statement (or formal risk acceptance memo) documents senior management\'s informed decision to accept specific residual risks, establishing accountability.'
+  },
+  {
+    id: 49, cat: 'risk', catLabel: 'Risk Management',
+    q: 'Which of the following is the FIRST step in the NIST Risk Management Framework (RMF)?',
+    options: ['Select controls', 'Assess controls', 'Categorize the information system', 'Authorize the system'],
+    answer: 2,
+    explain: 'The NIST RMF begins with Categorize—determining the security category (Low/Moderate/High) based on the potential impact of a breach, which then drives all subsequent control selection decisions.'
+  },
+  {
+    id: 50, cat: 'risk', catLabel: 'Risk Management',
+    q: 'What is the purpose of a Business Impact Analysis (BIA)?',
+    options: ['To identify all known vulnerabilities in a system', 'To determine the financial and operational impact of disruptions to critical business functions', 'To calculate the annual security budget', 'To assign legal liability for data breaches'],
+    answer: 1,
+    explain: 'A BIA identifies critical business processes, quantifies the impact of disruptions (financial, operational, reputational), and determines Recovery Time Objectives (RTOs) and Recovery Point Objectives (RPOs).'
+  }
+];
+
+// ── STATE ──
+let answered = 0, correct = 0, wrong = 0;
+let currentFilter = 'all';
+
+function getFilteredQuestions() {
+  if (currentFilter === 'all') return questions;
+  return questions.filter(q => q.cat === currentFilter);
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  const filtered = getFilteredQuestions();
+
+  filtered.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${q.id}`;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const catClass = { asset: 'cat-asset', legal: 'cat-legal', data: 'cat-data', risk: 'cat-risk' }[q.cat];
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">Q${String(idx + 1).padStart(2, '0')}</div>
+        <div style="flex:1">
+          <div class="q-meta">
+            <span class="q-category ${catClass}">${q.catLabel}</span>
+          </div>
+          <div class="q-text">${q.q}</div>
+        </div>
+        <div class="status-icon" id="icon-${q.id}"></div>
+      </div>
+      <div class="options" id="opts-${q.id}">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" id="opt-${q.id}-${i}" onclick="selectAnswer(${q.id}, ${i})">
+            <span class="option-letter">${letters[i]}</span>
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+      <div class="explanation" id="exp-${q.id}">
+        <strong>Explanation:</strong> ${q.explain}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectAnswer(qId, selectedIdx) {
+  const q = questions.find(x => x.id === qId);
+  if (!q) return;
+
+  const opts = document.getElementById(`opts-${qId}`);
+  const btns = opts.querySelectorAll('.option-btn');
+  const card = document.getElementById(`card-${qId}`);
+  const icon = document.getElementById(`icon-${qId}`);
+  const exp = document.getElementById(`exp-${qId}`);
+
+  // Disable all buttons
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add('correct');
+    else if (i === selectedIdx && selectedIdx !== q.answer) btn.classList.add('wrong');
+  });
+
+  const isCorrect = selectedIdx === q.answer;
+  if (isCorrect) {
+    card.classList.add('answered-correct');
+    icon.textContent = '✓';
+    icon.style.color = '#56d364';
+    correct++;
+  } else {
+    card.classList.add('answered-wrong');
+    icon.textContent = '✗';
+    icon.style.color = '#f85149';
+    wrong++;
+  }
+
+  exp.classList.add('show');
+  answered++;
+  updateStats();
+
+  // Check completion
+  if (answered === questions.length) {
+    showFinalScore();
+  }
+}
+
+function updateStats() {
+  document.getElementById('stat-answered').textContent = answered;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+  document.getElementById('stat-score').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = ((answered / questions.length) * 100) + '%';
+}
+
+function showFinalScore() {
+  const banner = document.getElementById('score-banner');
+  const total = questions.length;
+  const pct = Math.round((correct / total) * 100);
+  let emoji = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
+  document.getElementById('final-score-text').textContent = `${emoji} ${correct}/${total} — ${pct}%`;
+  document.getElementById('final-score-sub').textContent =
+    pct >= 80 ? 'Excellent! You have strong command of these topics.' :
+    pct >= 60 ? 'Good effort! Review the explanations for missed questions.' :
+    'Keep studying—review each explanation carefully.';
+  banner.classList.add('show');
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterQuestions(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answered = 0; correct = 0; wrong = 0;
+  updateStats();
+  document.getElementById('score-banner').classList.remove('show');
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+renderQuiz();
+</script>
+</body>
+</html>
